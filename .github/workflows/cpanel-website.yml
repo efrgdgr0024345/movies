@@ -3,6 +3,7 @@ name: Check cPanel website
 on:
   push:
     branches: [main]
+    tags: ["v*"]
   pull_request:
 
 permissions:
@@ -24,3 +25,21 @@ jobs:
           php -l loader.php
           php -l tests/fixture_router.php
           python3 -B tests/loader_smoke.py
+
+  publish-loader:
+    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    needs: cpanel-website
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Publish the checked loader
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" loader.php --verify-tag \
+            --title "cPanel installer $GITHUB_REF_NAME" \
+            --notes "Upload loader.php to the movies folder under the document root for easyai.com.au. Open https://easyai.com.au/movies/loader.php, set your PIN, sign in and install the checked commit."
