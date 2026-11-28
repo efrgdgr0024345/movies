@@ -13,6 +13,7 @@ PAGES = {
     "events": "events/index.html",
     "missions": "missions/index.html",
     "tickets": "tickets/index.html",
+    "portal": "portal/index.html",
 }
 
 

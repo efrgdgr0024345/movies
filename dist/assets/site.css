@@ -226,6 +226,10 @@ h3 {
 .quick-ticket,
 .menu-toggle { display: none; }
 
+@media (min-width: 1025px) {
+  .site-nav .nav-included { display: none; }
+}
+
 @supports not (scrollbar-gutter: stable) {
   html { overflow-y: scroll; }
 }
@@ -272,6 +276,24 @@ h3 {
 
 .projection,
 .projection-toggle { display: none; }
+
+.home-included {
+  position: absolute;
+  inset: auto auto max(1rem, 2vw) max(1rem, 2vw);
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .45rem;
+  padding: .4rem .88rem;
+  border-radius: 99rem;
+  background: var(--pale-gold);
+  color: #211627;
+  font-weight: 800;
+  text-decoration: none;
+  box-shadow: 0 .2rem .7rem #15102393;
+}
+
+.home-included:hover { background: var(--cream); }
 
 @supports (aspect-ratio: 1) {
   /* Give the image and projection the same frame before the viewport crops it. */
@@ -650,45 +672,17 @@ h3 {
 
 .booking-card { padding: clamp(1rem, 3vw, 2rem); }
 
-.screening-field label,
-.booking-card legend,
 .quantity-row label {
   display: block;
   color: var(--cream);
   font-weight: 700;
 }
 
-.select-wrap { position: relative; }
-
-.select-wrap::after {
-  position: absolute;
-  top: calc(50% - .35rem);
-  right: 1.05rem;
-  width: .56rem;
-  height: .56rem;
-  transform: rotate(45deg);
-  border: solid var(--gold);
-  border-width: 0 2px 2px 0;
-  content: "";
-  pointer-events: none;
-}
-
-.booking-card select,
 .stepper input,
 .stepper button {
   border: 1px solid var(--line);
   background: #10142a;
   color: var(--text);
-}
-
-.booking-card select {
-  width: 100%;
-  min-height: 3.05rem;
-  margin-top: .5rem;
-  appearance: none;
-  padding: .6rem 2.3rem .6rem .75rem;
-  border-radius: .6rem;
-  text-overflow: ellipsis;
 }
 
 .booking-card fieldset {
@@ -697,8 +691,6 @@ h3 {
   padding: 0;
   border: 0;
 }
-
-.booking-card legend { padding: 0 0 .45rem; }
 
 .quantity-row,
 .summary-total {
@@ -794,8 +786,6 @@ h3 {
 .review-dialog h2 { font-size: clamp(1.85rem, 4vw, 2.75rem); }
 
 .review-dialog p { margin-top: .72rem; }
-
-.review-dialog .review-note { margin-bottom: 1.4rem; color: var(--muted); }
 
 .site-footer {
   border-top: 1px solid var(--line);

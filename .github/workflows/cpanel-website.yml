@@ -23,9 +23,12 @@ jobs:
           node --check dist/assets/navigation.js
           node --check dist/assets/film-stills.js
           node --check dist/assets/stories.js
+          node --check dist/assets/booking-client.js
+          node --check dist/assets/portal.js
           node --check dist/assets/tickets.js
       - name: Check the PHP installer
         run: |
+          python3 tools/build_loader.py --check
           php -l loader.php
           php -l tests/fixture_router.php
           python3 -B tests/loader_smoke.py

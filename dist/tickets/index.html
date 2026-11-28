@@ -5,11 +5,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="canonical" href="https://easyai.com.au/movies/tickets/">
   <meta name="theme-color" content="#0d1127">
-  <meta name="description" content="Choose a sample screening and review a ticket selection for Outdoor Cultural Movies.">
+  <meta name="description" content="Choose a film, date and Perth venue, then book with your mobile number.">
   <title>Buy Tickets | Outdoor Cultural Movies</title>
   <link rel="icon" type="image/png" href="../assets/reel.png">
   <link rel="stylesheet" href="../assets/site.css">
+  <link rel="stylesheet" href="../assets/bookings.css">
   <script src="../assets/navigation.js" defer></script>
+  <script src="../assets/booking-client.js" data-booking-url="../loader.php?members=1" defer></script>
   <script src="../assets/tickets.js" defer></script>
 </head>
 <body>
@@ -42,6 +44,7 @@
         <a href="../" class="nav-link">Home</a>
         <a href="../events/" class="nav-link">Events</a>
         <a href="../missions/" class="nav-link">Missions</a>
+        <a href="../portal/" class="nav-link nav-included">Be included</a>
         <a href="../tickets/" class="nav-link ticket-link" aria-current="page">
           <svg class="ticket-icon" aria-hidden="true" viewBox="0 0 34 28" fill="none">
             <path d="M3 6h28v4a4 4 0 0 0 0 8v4H3v-4a4 4 0 0 0 0-8V6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
@@ -58,70 +61,105 @@
       <img class="interior-image" src="../assets/italian-screening.webp" width="831" height="466" alt="" loading="lazy">
       <div class="shell hero-copy">
         <h1 id="page-title">Buy <em>tickets</em></h1>
-        <p>Choose a screening and see what a night under the Perth sky could look like.</p>
+        <p>Find a film, a date and a Perth venue in any order. Book with your mobile number and show your entry code at the venue.</p>
       </div>
     </section>
-    <section class="shell content-section ticket-section" aria-labelledby="booking-title">
-      <div class="section-heading">
-        <h2 id="booking-title">Build your ticket selection</h2>
-        <p>Try the booking flow using sample screenings and prices. Bookings will open when dates are confirmed.</p>
-      </div>
-      <form class="booking-grid" id="booking-form">
-        <div class="booking-card">
-          <div class="screening-field">
-            <label for="screening">Screening</label>
-            <div class="select-wrap">
-              <select id="screening" name="screening">
-                <option value="first-nations-stories">First Nations stories &amp; Filipino food</option>
-                <option value="indian-cinema">Indian cinema &amp; Lebanese food</option>
-                <option value="italian-cinema">Italian cinema &amp; Vietnamese food</option>
-              </select>
-            </div>
-          </div>
-          <fieldset>
-            <legend>Tickets</legend>
-            <div class="quantity-row">
-              <div>
-                <label for="adult-qty">Adult</label>
-                <span class="unit-price">$18 AUD</span>
-              </div>
-              <div class="stepper" data-stepper>
-                <button type="button" data-step="-1" aria-label="Remove one adult ticket">−</button>
-                <input type="number" id="adult-qty" name="adult" min="0" max="12" step="1" value="1" inputmode="numeric" data-price="18" required>
-                <button type="button" data-step="1" aria-label="Add one adult ticket">+</button>
-              </div>
-            </div>
-            <div class="quantity-row">
-              <div>
-                <label for="child-qty">Child (5–15)</label>
-                <span class="unit-price">$10 AUD</span>
-              </div>
-              <div class="stepper" data-stepper>
-                <button type="button" data-step="-1" aria-label="Remove one child ticket">−</button>
-                <input type="number" id="child-qty" name="child" min="0" max="12" step="1" value="0" inputmode="numeric" data-price="10" required>
-                <button type="button" data-step="1" aria-label="Add one child ticket">+</button>
-              </div>
-            </div>
-          </fieldset>
+    <section class="shell content-section screening-picker" data-screening-picker aria-labelledby="booking-title">
+      <div class="section-heading picker-heading">
+        <div>
+          <h2 id="booking-title">Find a screening</h2>
+          <p data-picker-mode>Explore demo films, dates and locations.</p>
         </div>
-        <aside class="booking-card booking-summary" aria-labelledby="summary-title">
-          <h3 id="summary-title">Your selection</h3>
-          <p class="selection-name" id="selection-name">First Nations stories &amp; Filipino food</p>
-          <div class="summary-total">
-            <span>Sample total</span>
-            <output id="selection-total" for="adult-qty child-qty" aria-live="polite">A$18.00</output>
+        <button type="button" class="plain-action" data-mode-switch hidden>Try the demo</button>
+      </div>
+      <div class="picker-tools">
+        <div class="filter-chips" data-filter-chips aria-label="Selected filters"></div>
+        <button type="button" class="plain-action" data-clear-filters hidden>Reset filters</button>
+      </div>
+      <nav class="picker-jumps" aria-label="Screening filters">
+        <a href="#film-picker">Films</a>
+        <a href="#date-picker">Calendar</a>
+        <a href="#venue-picker">Venues</a>
+      </nav>
+      <div class="picker-grid">
+        <section class="booking-card film-picker" id="film-picker" tabindex="-1" aria-labelledby="film-picker-title">
+          <h3 id="film-picker-title">Films</h3>
+          <div class="film-options" data-film-options></div>
+        </section>
+        <section class="booking-card date-picker" id="date-picker" tabindex="-1" aria-labelledby="date-picker-title">
+          <div class="picker-card-title">
+            <h3 id="date-picker-title">Calendar</h3>
+            <button type="button" class="plain-action" data-next-saturday>Next Saturday</button>
           </div>
-          <button class="button review-button" type="submit" disabled>Review selection <span class="link-arrow" aria-hidden="true">→</span></button>
-          <noscript><p>Enable JavaScript to calculate and review a ticket selection.</p></noscript>
-        </aside>
+          <div class="calendar-toolbar">
+            <button type="button" data-shift-month="-1" aria-label="Previous month">‹</button>
+            <h4 data-calendar-month aria-live="polite"></h4>
+            <button type="button" data-shift-month="1" aria-label="Next month">›</button>
+          </div>
+          <div class="calendar-days" aria-hidden="true">
+            <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+          </div>
+          <div class="calendar-days calendar-dates" data-calendar-dates></div>
+          <p class="calendar-key"><span data-today-label></span> Dots mark days with screenings. Dates and times are in Perth.</p>
+        </section>
+        <section class="booking-card venue-picker" id="venue-picker" tabindex="-1" aria-labelledby="venue-picker-title">
+          <h3 id="venue-picker-title">Venues</h3>
+          <div class="venue-map" role="group" aria-label="Approximate Perth screening locations">
+            <span class="map-river" aria-hidden="true">Swan River</span>
+            <div class="map-pins" data-map-pins></div>
+          </div>
+          <div class="venue-options" data-venue-options aria-label="Available venues"></div>
+        </section>
+      </div>
+      <section class="matching-screenings" aria-labelledby="matching-title">
+        <h3 id="matching-title">Matching screenings</h3>
+        <p class="booking-status" data-filter-status role="status"></p>
+        <div class="screening-results" data-screening-results></div>
+      </section>
+      <form class="booking-grid checkout-grid" data-checkout-form method="post" hidden>
+        <div class="booking-card">
+          <h3 tabindex="-1" data-selection-heading>Your tickets</h3>
+          <div class="quantity-row">
+            <div><label for="ticket-adult">Adult</label><span class="unit-price" data-price="adult"></span></div>
+            <div class="stepper">
+              <button type="button" data-quantity-step="adult" data-direction="down" aria-label="Remove an adult ticket">−</button>
+              <input id="ticket-adult" name="adult" type="number" min="0" max="12" value="1" inputmode="numeric" required>
+              <button type="button" data-quantity-step="adult" data-direction="up" aria-label="Add an adult ticket">+</button>
+            </div>
+          </div>
+          <div class="quantity-row">
+            <div><label for="ticket-child">Child</label><span class="unit-price" data-price="child"></span></div>
+            <div class="stepper">
+              <button type="button" data-quantity-step="child" data-direction="down" aria-label="Remove a child ticket">−</button>
+              <input id="ticket-child" name="child" type="number" min="0" max="12" value="0" inputmode="numeric" required>
+              <button type="button" data-quantity-step="child" data-direction="up" aria-label="Add a child ticket">+</button>
+            </div>
+          </div>
+          <div class="quantity-row">
+            <div><label for="ticket-concession">Concession</label><span class="unit-price" data-price="concession"></span></div>
+            <div class="stepper">
+              <button type="button" data-quantity-step="concession" data-direction="down" aria-label="Remove a concession ticket">−</button>
+              <input id="ticket-concession" name="concession" type="number" min="0" max="12" value="0" inputmode="numeric" required>
+              <button type="button" data-quantity-step="concession" data-direction="up" aria-label="Add a concession ticket">+</button>
+            </div>
+          </div>
+          <p class="calendar-key">Concession is available for pensioners and people with disabilities.</p>
+        </div>
+        <div class="booking-card booking-summary">
+          <h3>Booking summary</h3>
+          <p data-selected-screening class="selection-name"></p>
+          <div class="summary-total"><span>Total</span><output data-checkout-total aria-live="polite"></output></div>
+          <button class="button review-button" data-booking-submit type="submit">Preview entry pass</button>
+          <p class="booking-status" data-checkout-status role="status"></p>
+        </div>
       </form>
-      <dialog class="review-dialog" id="review-dialog" aria-labelledby="review-title">
-        <h2 id="review-title">Review your selection</h2>
-        <p id="review-screening"></p>
-        <p id="review-details"></p>
-        <p class="review-note">This is a sample booking. Tickets will be available when the programme is confirmed.</p>
-        <form method="dialog"><button class="button" autofocus>Back to tickets</button></form>
+      <dialog class="review-dialog" data-preview-dialog aria-labelledby="preview-title">
+        <h2 id="preview-title">Demo entry pass</h2>
+        <p data-preview-details></p>
+        <p>Example code <strong>A40729KP</strong></p>
+        <form method="dialog"><button class="button" autofocus>Close preview</button></form>
       </dialog>
+      <noscript><p>Enable JavaScript to use the screening picker.</p></noscript>
     </section>
   </main>
   <footer class="site-footer">
@@ -142,6 +180,7 @@
       <nav aria-label="Footer navigation">
         <a href="../events/">Events</a>
         <a href="../missions/">Missions</a>
+        <a href="../portal/">Be included</a>
         <a href="../tickets/">Buy Tickets</a>
       </nav>
     </div>

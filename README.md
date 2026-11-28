@@ -1,6 +1,6 @@
 # Outdoor Cultural Movies
 
-Home, Events, Missions and Buy Tickets for the Perth outdoor cinema project. The programme and ticket prices are examples. The ticket page lets visitors review a sample selection.
+The Perth outdoor cinema website includes Home, Events, Missions, Buy Tickets and the Be Included guest portal. The ticket picker includes an interactive demo with example films, venues and prices.
 
 ## First cPanel install
 
@@ -14,7 +14,7 @@ The installer uses PHP 8.2 or newer with cURL, ZIP and sessions. The server need
 
 ## Updates
 
-Edit the website in `dist/`. To change the shared menu, edit `templates/site-header.html` and run `python3 tools/render_header.py`. Run `python3 tools/release_manifest.py` before committing. After the `cpanel-website` GitHub check passes on `main`, sign in to the existing installer, check GitHub and review the new commit. Each update installs the four static pages and their verified, commit-specific assets. A folder containing unrelated pages is preserved.
+Edit the website in `dist/`. To change the shared menu, edit `templates/site-header.html` and run `python3 tools/render_header.py`. To change the booking backend, edit `src/` and run `python3 tools/build_loader.py` to rebuild the standalone installer. Run `python3 tools/release_manifest.py` before committing site changes. After the `cpanel-website` GitHub check passes on `main`, sign in to the installer, check GitHub and review the new commit. Each update installs the five static pages and their verified, commit-specific assets. A folder containing unrelated pages is preserved.
 
 ## Community stories
 
@@ -24,12 +24,25 @@ Guests use **Share your story** on Missions. Their story and optional display na
 
 The later LLM moderation follow-up is [GitHub issue #1](https://github.com/efrgdgr0024345/movies/issues/1). The repository instructions carry the reminder forward whenever we work on stories again.
 
+## Phone sign-in and tickets
+
+1. Upload the [latest checked loader](https://github.com/efrgdgr0024345/movies/releases/latest/download/loader.php), sign in with the existing PIN and install the checked website commit. The booking tools use PHP `pdo_sqlite` and the same private storage as the installer.
+2. Under **Ticket desk → SMS and payment settings**, enter the Twilio account details, Verify service SID for sign-in codes and Messaging service SID for entry passes. The server needs outbound HTTPS to `verify.twilio.com` and `api.twilio.com`.
+3. In Stripe, add the HTTPS webhook URL shown in the Ticket desk. Subscribe to `checkout.session.completed`, `checkout.session.async_payment_succeeded`, `checkout.session.expired` and `charge.refunded`. Save the live Stripe API key and the live webhook signing secret in the Ticket desk. The server needs outbound HTTPS to `api.stripe.com`.
+4. Under **Screenings on sale**, enter the actual film, venue, Perth date and time, and seat capacity. Set adult, child and concession prices in AUD. The concession price must be lower than the adult price. Guests can still explore the demo while the schedule is prepared.
+
+The guest signs in with a verification text. A confirmed payment creates one entry code for the group and sends it by SMS. The guest can also open it in **My entry passes**. Enter the code in **Ticket desk** and check the film, time and venue before admitting the requested number of guests. Guests can see the films they checked into in their portal.
+
+Guests can opt into screening texts when they join and change that choice later. **SMS updates list** exports the current opted-in guests and their film preferences. Live sales and SMS require configured provider accounts. The demo runs without provider credentials and has sample prices and passes.
+
 ## Local checks
 
 ```sh
+python3 tools/render_header.py --check
 python3 tools/release_manifest.py --check
+python3 tools/build_loader.py --check
 php -l loader.php
 python3 -B tests/loader_smoke.py
 ```
 
-The smoke test checks first-visit setup, sign-in, release review, corrupted-file rejection, existing-file protection, installation, updates and the public routes in a temporary `/movies` folder.
+The smoke test covers installer setup and updates, page and asset integrity, community stories, phone sign-in, concession checkout, group admission and SMS opt-out in a temporary `/movies` folder. Local provider fixtures exercise checkout without sending texts or charging cards.

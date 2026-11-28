@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 MANIFEST = ROOT / "release-manifest.json"
-PAGES = ("index.html", "events/index.html", "missions/index.html", "tickets/index.html")
+PAGES = ("index.html", "events/index.html", "missions/index.html", "tickets/index.html", "portal/index.html")
 ASSET_NAME = re.compile(r"[a-z0-9][a-z0-9.-]*\.(?:css|js|png|webp|woff2|txt)")
 
 
@@ -26,7 +26,7 @@ def build():
         files[path] = hashlib.sha256(file.read_bytes()).hexdigest()
 
     if any(page not in files for page in PAGES):
-        raise SystemExit("The release must contain all four website pages")
+        raise SystemExit("The release must contain all website pages")
 
     return json.dumps({"schema": 1, "files": files}, indent=2) + "\n"
 

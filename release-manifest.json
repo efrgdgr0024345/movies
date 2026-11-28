@@ -1,6 +1,8 @@
 {
   "schema": 1,
   "files": {
+    "assets/booking-client.js": "b87ccc73d2657ac044b252ebcab7fcf315fd55b7ba0a55a4a0d2f3bc9296e976",
+    "assets/bookings.css": "43aba98154163ef0c994b5c6202e31e1bfd6260c5ac6dbeb0a36bdfecfca5f03",
     "assets/dm-sans-license.txt": "7ec15e79c59bc14b86436a17e5eb7926b46cbcaeb08e1a7e6c110b415e6eb2a2",
     "assets/dm-sans.woff2": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
     "assets/film-ethiopia.webp": "8ec953b4f38aae1f68e46cefd6be45b8445235eb2e52548d70d0c0086cf50b9e",
@@ -23,14 +25,16 @@
     "assets/lebanese-stall.webp": "5d63f559ba2006d035a56d9a454211bef9acae022365e9144feaf012bf5b05ed",
     "assets/navigation.js": "89ce0a0d1cb5743f33da42159c4698b7fb586473330b533f259d06ba65b5613c",
     "assets/perth-food-cart.webp": "813f561671c32653a9880c27983720c7926231cdb478eae2f12a92ce0e51c0d9",
+    "assets/portal.js": "71da2b90da1bb0895b810c931e60beb7348f84597371770f19c77d600e7b33fd",
     "assets/reel.png": "2112353bb66b974dc93c106b829ba721a7b4cfea0479ea9a32a8edf1cf9db9d1",
     "assets/sharing-at-food-cart.webp": "43541fce8d73971f1fe00e1b148d7e9b2476f3bb968ba353a3af036dcb68063b",
-    "assets/site.css": "4e653fafba8cf9b66830d54c999ef18361c639b87a6555b5758196710c2d63c4",
+    "assets/site.css": "275ab7830b03d31af0aa8ceb994ecbc7d72184b4dc7cd8158c198e17153b596a",
     "assets/stories.js": "1626a49dbdbe091cdb8ce28b7947c73559c272d0630e63af37c6d86a70e34f54",
-    "assets/tickets.js": "1e9cb5beed90bd0ec89a6582bf722e6892f40aee94f232926c6ce1ffa7ee9c3f",
-    "events/index.html": "e32f425e659749c5e3ee201d7d1ee19489e7c0e969e418e236881bfe7e6dca2a",
-    "index.html": "654d85910bc47ad302dd64b242f271534d1e35da9d0c2436341bccef7fb2c29e",
-    "missions/index.html": "e42a9f6475acc6eb96f1d77c616be0b509c5fdf716b39948c37bda5fe1e951f2",
-    "tickets/index.html": "e6ad8bc3ace946245c63580b7eef747ef909ea99415aa666235bea80ac7eddba"
+    "assets/tickets.js": "3be1f6802cae9c33acc269b819c39ef884571bf4aeb67b77a9f66c04597e7ef9",
+    "events/index.html": "f36b42093ee382040992afe3d3e72d39dc25c0322e74511cdf88f7c018355cd7",
+    "index.html": "6f24aac449e79276e348e3d8a7a7984801dbf9e5fe11ecbe7b40a2e3236e5a8e",
+    "missions/index.html": "1f9e8527e80f4e041c8401537ae869e951bab19c78a7532d9500c2daefa6c208",
+    "portal/index.html": "ff2c0e45ba7e9c7da2b55d53ea3f0cee884a570058ae33c2238198330414b5ef",
+    "tickets/index.html": "fcce329c92db453033c58e6ea249974d82631eb65068b354fa1847ca5b44635f"
   }
 }

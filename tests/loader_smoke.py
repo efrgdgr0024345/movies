@@ -15,6 +15,8 @@ from urllib.parse import urlencode
 from urllib.request import HTTPCookieProcessor, Request, build_opener
 from zipfile import ZIP_DEFLATED, ZipFile
 
+from booking_smoke import PROVIDERS, exercise_bookings
+
 ROOT = Path(__file__).resolve().parent.parent
 MANIFEST = ROOT / "release-manifest.json"
 FILES = json.loads(MANIFEST.read_text())["files"]
@@ -26,6 +28,7 @@ ROUTES = {
     "events/": "events/index.html",
     "missions/": "missions/index.html",
     "tickets/?screening=indian-cinema": "tickets/index.html",
+    "portal/": "portal/index.html",
 }
 
 
@@ -65,12 +68,13 @@ class Browser:
         return self.request(self.loader, {"csrf": csrf, "action": action, **fields}).decode()
 
     def stories(self, fields=None):
-        if fields is None:
-            return 200, json.loads(self.request("loader.php?stories=1"))
+        return self.json_request("loader.php?stories=1", fields)
+
+    def json_request(self, path, fields=None, headers=None, raw=None):
         request = Request(
-            self.origin + "loader.php?stories=1",
-            data=json.dumps(fields).encode(),
-            headers={"Content-Type": "application/json"},
+            self.origin + path,
+            data=raw if raw is not None else (None if fields is None else json.dumps(fields).encode()),
+            headers={"Content-Type": "application/json", **(headers or {})},
         )
         try:
             with self.client.open(request, timeout=10) as response:
@@ -88,7 +92,7 @@ def confirm_site(browser, sha):
     assets = (
         "home-wide.webp", "home-phone-splash.webp", "home-tablet-splash.webp", "site.css", "navigation.js", "tickets.js",
         "film-stills.js", "film-lebanon.webp", "stories.js",
-        "perth-food-cart.webp", "sharing-at-food-cart.webp",
+        "perth-food-cart.webp", "sharing-at-food-cart.webp", "bookings.css", "booking-client.js", "portal.js",
     )
     for asset in assets:
         expected = (ROOT / "dist/assets" / asset).read_bytes()
@@ -182,6 +186,8 @@ def exercise(browser, workspace, document_root, live):
         installed = updated
 
     exercise_stories(browser)
+    if not live:
+        exercise_bookings(browser, workspace)
     locked = browser.form(installed, "signout")
     assert "Sign in" in locked and "Install this checked commit" not in locked
     storage, = workspace.glob(".outdoor-cultural-movies-*")
@@ -190,7 +196,7 @@ def exercise(browser, workspace, document_root, live):
     assert auth["pin"] != PIN
     assert (storage / "auth.json").stat().st_mode & 0o777 == 0o600
     assert list(document_root.rglob("auth.json")) == []
-    print(f"Installed and served all four pages under /movies/ at {sha}")
+    print(f"Installed and served all five pages under /movies/ at {sha}")
 
 
 def main():
@@ -217,6 +223,8 @@ def main():
             github_fixture(workspace, FIRST)
             command.append(str(ROOT / "tests/fixture_router.php"))
         environment = dict(os.environ, MOVIES_FIXTURES=str(workspace))
+        if not args.live:
+            environment.update(PROVIDERS)
         with (workspace / "php.log").open("w+") as log:
             process = subprocess.Popen(command, stdout=log, stderr=log, env=environment)
             try:
