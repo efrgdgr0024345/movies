@@ -1,0 +1,26 @@
+{
+  "schema": 1,
+  "files": {
+    "assets/community-hosts.webp": "1e13e382410eb42ef2319bdf4f6564c8014c804f12a9aa11fef2d19172e18fa6",
+    "assets/dm-sans-license.txt": "7ec15e79c59bc14b86436a17e5eb7926b46cbcaeb08e1a7e6c110b415e6eb2a2",
+    "assets/dm-sans.woff2": "9fea608a947e67020c33cad9a6fe3d60c54119dfb8cff87768a8117a15ed7543",
+    "assets/first-nations-screening.webp": "320a8f1dc1ed5611b2bb5e4551208335b9420d0b422efcc1c1b1f403fb8f5ccb",
+    "assets/fraunces-italic.woff2": "23712db611d0799df860504f0e6626ade20588fab2b8f4882d0e711a330da1b7",
+    "assets/fraunces-license.txt": "6732d6cc72c5d09292ff754dc1f39d9ea14918f74e87a17afa3f00a5120c3d48",
+    "assets/fraunces.woff2": "3a1de7711d147bad4422825045f87597fd77cca72e7c96d3b0a81735d00dda82",
+    "assets/home-portrait-small.webp": "24ed5ecb12e9960df78e675a1d49187daae1a8dbd8be1789e5b360faf8281ecb",
+    "assets/home-portrait.webp": "492bbc2439c98526cae74d62943f89e930a7ea59afd19002c70ffd68fb604aba",
+    "assets/home-wide-small.webp": "a0e9a001f33ee3a34014ede81619b59d0dc53580b3b47ca8171a49607c4ea690",
+    "assets/home-wide.webp": "de02dfd3cab5a8a95c50456923087e6a0aad824ce0b6f4331582a4419a8721f6",
+    "assets/italian-screening.webp": "8a66edb85c866607f2585c67dcc25b8f2ab0b1fd90b52bb1606ce766621c7496",
+    "assets/lebanese-stall.webp": "5d63f559ba2006d035a56d9a454211bef9acae022365e9144feaf012bf5b05ed",
+    "assets/navigation.js": "39b1131c10f65521dd78f3839ee932079aa098a28671685802166a987526f88f",
+    "assets/reel.png": "2112353bb66b974dc93c106b829ba721a7b4cfea0479ea9a32a8edf1cf9db9d1",
+    "assets/site.css": "9c9533189f608d2ac83eeeec9e8b14185bdc64e6252237b46ccd2725599383b6",
+    "assets/tickets.js": "1e9cb5beed90bd0ec89a6582bf722e6892f40aee94f232926c6ce1ffa7ee9c3f",
+    "events/index.html": "8710363f2b951105dad2d00d5f6f39364cda4509b6d6e1353581533dfb5b5038",
+    "index.html": "b2c9d864043ef73ea683fa5c7f4c1d29af6834793b94a4336637dc3073ce80ce",
+    "missions/index.html": "b26e0c9b5b28487b864b4c17795a50cb6a3bfc3ef5b942de7ef063b0b5608522",
+    "tickets/index.html": "68c872834f74d29831f1e6d48fc5e993652a9dfb1324f1b86d76efe7abdf0bfb"
+  }
+}

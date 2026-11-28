@@ -1,0 +1,26 @@
+name: Check cPanel website
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  cpanel-website:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the release manifest
+        run: python3 tools/release_manifest.py --check
+      - name: Check the website scripts
+        run: |
+          node --check dist/assets/navigation.js
+          node --check dist/assets/tickets.js
+      - name: Check the PHP installer
+        run: |
+          php -l loader.php
+          php -l tests/fixture_router.php
+          python3 -B tests/loader_smoke.py

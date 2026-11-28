@@ -1,0 +1,195 @@
+"""Exercise the standalone installer in a temporary cPanel-style subfolder."""
+import argparse
+from http.cookiejar import CookieJar
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import socket
+import subprocess
+import tempfile
+import time
+from urllib.error import HTTPError, URLError
+from urllib.parse import urlencode
+from urllib.request import HTTPCookieProcessor, build_opener
+from zipfile import ZIP_DEFLATED, ZipFile
+
+ROOT = Path(__file__).resolve().parent.parent
+MANIFEST = ROOT / "release-manifest.json"
+FILES = json.loads(MANIFEST.read_text())["files"]
+PIN = "836195"
+FIRST = "1" * 40
+SECOND = "2" * 40
+ROUTES = {
+    "": "index.html",
+    "events/": "events/index.html",
+    "missions/": "missions/index.html",
+    "tickets/?screening=indian-cinema": "tickets/index.html",
+}
+
+
+def fixture_archive(workspace, sha, *, corrupt=False):
+    path = workspace / (sha + ("-bad" if corrupt else "") + ".zip")
+    with ZipFile(path, "w", ZIP_DEFLATED) as archive:
+        archive.write(MANIFEST, f"movies-{sha}/release-manifest.json")
+        for name in FILES:
+            data = (ROOT / "dist" / name).read_bytes()
+            if corrupt and name == "index.html":
+                data += b"changed after manifest generation"
+            archive.writestr(f"movies-{sha}/dist/{name}", data)
+
+
+def github_fixture(workspace, sha, conclusion="success", corrupt=False):
+    payload = {"sha": sha, "conclusion": conclusion, "corrupt": corrupt}
+    (workspace / "github.json").write_text(json.dumps(payload))
+
+
+class Browser:
+    def __init__(self, origin):
+        self.origin = f"{origin}/movies/"
+        self.cookies = CookieJar()
+        self.client = build_opener(HTTPCookieProcessor(self.cookies))
+        self.loader = "loader.php"
+
+    def request(self, path, data=None):
+        body = None if data is None else urlencode(data).encode()
+        with self.client.open(self.origin + path, data=body, timeout=50) as response:
+            return response.read()
+
+    def page(self):
+        return self.request(self.loader).decode()
+
+    def form(self, page, action, **fields):
+        csrf = re.search(r'name="csrf" value="([a-f0-9]+)"', page).group(1)
+        return self.request(self.loader, {"csrf": csrf, "action": action, **fields}).decode()
+
+
+def confirm_site(browser, sha):
+    for route, name in ROUTES.items():
+        expected = (ROOT / "dist" / name).read_bytes().replace(
+            b"./assets/", f"./assets/{sha}/".encode()
+        )
+        assert browser.request(route) == expected, route
+    for asset in ("home-wide.webp", "home-portrait.webp", "site.css", "navigation.js", "tickets.js"):
+        expected = (ROOT / "dist/assets" / asset).read_bytes()
+        assert browser.request(f"assets/{sha}/{asset}") == expected, asset
+
+
+def exercise(browser, workspace, document_root, live):
+    installer = browser.page()
+    assert "Set PIN" in installer, installer
+    unverified = browser.request(browser.loader, {"csrf": "invalid", "action": "setup", "pin": PIN}).decode()
+    assert "This form expired" in unverified
+    signin = browser.form(installer, "setup", pin=PIN, confirm=PIN)
+    assert "Sign in" in signin and "Check GitHub" not in signin, signin
+    bad_pin = browser.form(signin, "signin", pin="000000")
+    assert "That PIN did not match" in bad_pin
+    index = browser.form(signin, "signin", pin=PIN)
+    assert "Check GitHub" in index, index
+
+    if not live:
+        github_fixture(workspace, FIRST, conclusion="failure")
+        failure = browser.form(index, "check")
+        assert "waiting for a passing website check" in failure
+        github_fixture(workspace, FIRST, corrupt=True)
+        review = browser.form(index, "check")
+        failure = browser.form(review, "install", commit=FIRST)
+        assert "failed its integrity check" in failure
+        assert not (document_root / "movies/index.html").exists()
+        github_fixture(workspace, FIRST)
+
+        unexpected = document_root / "movies/tickets/index.html"
+        unexpected.parent.mkdir()
+        unexpected.write_text("Existing site")
+        review = browser.form(index, "check")
+        failure = browser.form(review, "install", commit=FIRST)
+        assert "belongs to another installation" in failure
+        assert unexpected.read_text() == "Existing site"
+        assert not (document_root / "movies/index.html").exists()
+        unexpected.unlink()
+
+    review = browser.form(index, "check")
+    revision = re.search(r'name="commit" value="([a-f0-9]{40})"', review)
+    assert revision, review
+    sha = revision.group(1)
+    assert live or sha == FIRST
+    tampered = browser.form(review, "install", commit="0" * 40)
+    assert "review the commit again" in tampered
+    review = browser.form(index, "check")
+    if not live:
+        # The branch may advance between review and installation.
+        github_fixture(workspace, SECOND)
+    installed = browser.form(review, "install", commit=sha)
+    assert "The checked release is installed" in installed, installed
+    confirm_site(browser, sha)
+
+    if not live:
+        review = browser.form(installed, "check")
+        updated = browser.form(review, "install", commit=SECOND)
+        assert "The checked release is installed" in updated, updated
+        confirm_site(browser, SECOND)
+        assert browser.request(f"assets/{FIRST}/site.css") == browser.request(f"assets/{SECOND}/site.css")
+        installed = updated
+
+    locked = browser.form(installed, "signout")
+    assert "Sign in" in locked and "Install this checked commit" not in locked
+    storage, = workspace.glob(".outdoor-cultural-movies-*")
+    assert (storage.stat().st_mode & 0o777) == 0o700
+    auth = json.loads((storage / "auth.json").read_text())
+    assert auth["pin"] != PIN
+    assert (storage / "auth.json").stat().st_mode & 0o777 == 0o600
+    assert list(document_root.rglob("auth.json")) == []
+    print(f"Installed and served all four pages under /movies/ at {sha}")
+
+
+def main():
+    arguments = argparse.ArgumentParser()
+    arguments.add_argument("--live", action="store_true", help="read the checked public GitHub release")
+    args = arguments.parse_args()
+
+    with tempfile.TemporaryDirectory(prefix="movies-cpanel-") as directory:
+        workspace = Path(directory)
+        document_root = workspace / "public_html"
+        movies = document_root / "movies"
+        movies.mkdir(parents=True)
+        shutil.copyfile(ROOT / "loader.php", movies / "loader.php")
+
+        with socket.socket() as listener:
+            listener.bind(("127.0.0.1", 0))
+            port = listener.getsockname()[1]
+
+        command = [os.environ.get("PHP_BINARY", "php"), "-S", f"127.0.0.1:{port}", "-t", str(document_root)]
+        if not args.live:
+            fixture_archive(workspace, FIRST)
+            fixture_archive(workspace, FIRST, corrupt=True)
+            fixture_archive(workspace, SECOND)
+            github_fixture(workspace, FIRST)
+            command.append(str(ROOT / "tests/fixture_router.php"))
+        environment = dict(os.environ, MOVIES_FIXTURES=str(workspace))
+        with (workspace / "php.log").open("w+") as log:
+            process = subprocess.Popen(command, stdout=log, stderr=log, env=environment)
+            try:
+                browser = Browser(f"http://127.0.0.1:{port}")
+                for _ in range(50):
+                    try:
+                        browser.page()
+                        break
+                    except URLError:
+                        if process.poll() is not None:
+                            raise
+                        time.sleep(0.1)
+                else:
+                    raise RuntimeError("The local PHP server did not start.")
+                exercise(browser, workspace, document_root, args.live)
+            except (AssertionError, HTTPError, URLError):
+                log.seek(0)
+                print(log.read())
+                raise
+            finally:
+                process.terminate()
+                process.wait(timeout=5)
+
+
+if __name__ == "__main__":
+    main()
