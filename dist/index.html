@@ -57,7 +57,9 @@
     <section class="home-hero" aria-labelledby="home-title">
       <div class="home-artwork">
         <picture class="home-art">
-          <source media="(max-width: 1024px)" srcset="./assets/reel.png">
+          <source media="(max-width: 1024px) and (max-aspect-ratio: 8/13)"
+            srcset="./assets/home-phone-splash-small.webp 640w, ./assets/home-phone-splash.webp 899w" sizes="120vw">
+          <source media="(max-width: 1024px) and (max-aspect-ratio: 4/5)" srcset="./assets/home-tablet-splash.webp">
           <img src="./assets/home-wide.webp" srcset="./assets/home-wide-small.webp 1160w, ./assets/home-wide.webp 1671w"
             sizes="100vw" width="1671" height="941"
             alt="A diverse audience, including a woman in a teal hijab, watches an outdoor movie on the Perth foreshore." fetchpriority="high">
@@ -67,39 +69,10 @@
       <div class="visually-hidden">
         <h1 id="home-title">Outdoor Cultural Movies</h1>
         <p>Films • Food • Culture • Community. Under the Perth Sky.</p>
+        <p id="projection-description">The cinema screen shows an opening First Nations scene and original stills inspired by stories from Lebanon, India, Vietnam, Italy, Samoa and Ethiopia.</p>
       </div>
       <button class="projection-toggle" type="button" aria-describedby="projection-description" hidden>Pause film stills</button>
     </section>
-    <section class="phone-home" aria-labelledby="phone-home-title">
-      <div class="shell phone-home-grid">
-        <div class="phone-intro">
-          <h1 id="phone-home-title">Films under <em>the Perth sky.</em></h1>
-          <p>Meet Perth’s communities over food-truck favourites and films under the stars.</p>
-          <div class="phone-actions">
-            <a class="button" href="./events/">Explore events <span class="link-arrow" aria-hidden="true">→</span></a>
-            <a class="text-link" href="./missions/">Our mission <span class="link-arrow" aria-hidden="true">→</span></a>
-          </div>
-        </div>
-        <figure class="phone-cinema">
-          <div class="phone-cinema-art">
-            <picture>
-              <source media="(max-width: 1024px)" srcset="./assets/home-phone-cinema.webp">
-              <img class="phone-cinema-photo" src="./assets/reel.png" width="1008" height="672" alt="A smiling woman in a teal hijab watches a film with friends and neighbours beside the Swan River." fetchpriority="high">
-            </picture>
-            <div class="projection" aria-hidden="true"></div>
-          </div>
-          <figcaption>
-            <span>On the big screen</span>
-            <button class="projection-toggle" type="button" aria-describedby="projection-description" hidden>Pause film stills</button>
-          </figcaption>
-        </figure>
-      </div>
-      <section class="shell phone-night" aria-labelledby="phone-night-title">
-        <h2 id="phone-night-title">Before the film</h2>
-        <p>Try a dish made by neighbours from different backgrounds who cooked it together at a Perth food truck.</p>
-      </section>
-    </section>
-    <p class="visually-hidden" id="projection-description">The cinema screen shows an opening First Nations scene and original stills inspired by stories from Lebanon, India, Vietnam, Italy, Samoa and Ethiopia.</p>
   </main>
 
 </body>

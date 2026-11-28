@@ -1,6 +1,6 @@
 function setUpFilmStills(assetDirectory) {
-  const screens = [...document.querySelectorAll(".projection")];
-  const toggles = [...document.querySelectorAll(".projection-toggle")];
+  const screen = document.querySelector(".projection");
+  const toggle = document.querySelector(".projection-toggle");
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
   const stills = [
     null, // The opening frame is part of the hero artwork.
@@ -16,7 +16,7 @@ function setUpFilmStills(assetDirectory) {
 
   let paused = reducedMotion.matches;
   let current = 0;
-  let visible = [];
+  let visible;
   let timer;
   let generation = 0;
 
@@ -51,34 +51,29 @@ function setUpFilmStills(assetDirectory) {
     if (scheduled !== generation) return;
     current = next;
 
-    const frames = incoming ? screens.map(screen => {
-      const frame = incoming.cloneNode();
-      screen.append(frame);
-      return frame;
-    }) : [];
-    requestAnimationFrame(() => {
-      requestAnimationFrame(() => frames.forEach(frame => frame.classList.add("is-visible")));
-    });
-    for (const outgoing of visible) {
+    if (incoming) {
+      screen.append(incoming);
+      requestAnimationFrame(() => {
+        requestAnimationFrame(() => incoming.classList.add("is-visible"));
+      });
+    }
+    if (visible) {
+      const outgoing = visible;
       outgoing.classList.remove("is-visible");
       setTimeout(() => outgoing.remove(), fadeTime);
     }
-    visible = frames;
+    visible = incoming;
     schedule();
   }
 
   function setPaused(value) {
     paused = value;
-    for (const toggle of toggles) {
-      toggle.textContent = paused ? "Play film stills" : "Pause film stills";
-    }
+    toggle.textContent = paused ? "Play film stills" : "Pause film stills";
     schedule();
   }
 
-  for (const toggle of toggles) {
-    toggle.hidden = false;
-    toggle.addEventListener("click", () => setPaused(!paused));
-  }
+  toggle.hidden = false;
+  toggle.addEventListener("click", () => setPaused(!paused));
   reducedMotion.addEventListener("change", (event) => setPaused(event.matches));
   document.addEventListener("visibilitychange", schedule);
   setPaused(paused);
