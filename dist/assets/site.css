@@ -365,8 +365,6 @@ h3 {
   content: "";
 }
 
-.interior-hero--missions .interior-image { object-position: right 51%; }
-
 .hero-copy { padding-block: clamp(3rem, 8vw, 7rem); }
 
 .hero-copy h1 {
@@ -377,14 +375,40 @@ h3 {
   text-wrap: balance;
 }
 
-.interior-hero--missions h1 { max-width: 20ch; }
-
 .hero-copy p {
   max-width: 31rem;
   margin-top: 1.35rem;
   color: var(--text);
   font-size: clamp(1rem, 1.5vw, 1.28rem);
   text-wrap: pretty;
+}
+
+.interior-hero--missions {
+  background: radial-gradient(ellipse at 95% 8%, #292540, transparent 74%), #11142b;
+}
+
+.interior-hero--missions::after { display: none; }
+
+.mission-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .95fr) minmax(0, 1.05fr);
+  gap: clamp(1.15rem, 4vw, 4rem);
+  align-items: center;
+  padding-block: clamp(1.65rem, 5.25vw, 4.45rem);
+}
+
+.mission-hero-grid .hero-copy { padding-block: 0; }
+.mission-hero-grid h1 { max-width: 19ch; font-size: clamp(2.8rem, 5.2vw, 5.15rem); }
+.mission-hero-grid .text-link { margin-top: .65rem; }
+
+.market-photo { margin: 0; }
+
+.market-photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 1.05rem;
 }
 
 .content-section { padding-block: clamp(2.25rem, 5.6vw, 5.25rem); }
@@ -407,7 +431,8 @@ h3 {
 
 .screening-card,
 .mission-card,
-.booking-card {
+.booking-card,
+.story-card {
   overflow: hidden;
   border: 1px solid var(--line);
   border-radius: 1.18rem;
@@ -558,13 +583,76 @@ h3 {
 
 .feature-grid figure { margin: 0; }
 
-.feature-grid figcaption {
+.feature-grid figcaption,
+.market-photo figcaption {
   margin-top: .65rem;
   color: var(--muted);
   font-size: .86rem;
 }
 
-.feature-grid figcaption a { text-underline-offset: .2em; }
+.feature-grid figcaption a,
+.market-photo figcaption a { text-underline-offset: .2em; }
+
+.stories-section {
+  padding-block: clamp(1.9rem, 5vw, 4.35rem);
+  border-top: 1px solid var(--line);
+  scroll-margin-block-start: calc(var(--header-height) + 1rem);
+}
+
+.story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: start;
+}
+
+.story-card { padding: clamp(1rem, 3vw, 2rem); }
+
+.story-form label {
+  display: block;
+  margin-bottom: .4rem;
+  color: var(--cream);
+  font-weight: 700;
+}
+
+.story-form label:not(:first-child) { margin-top: 1rem; }
+.story-form label span { color: var(--muted); font-size: .88rem; font-weight: 400; }
+
+.story-form input,
+.story-form textarea {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  padding: .7rem .8rem;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: #10152d;
+  color: var(--text);
+  font: inherit;
+}
+
+.story-form textarea { resize: vertical; }
+.story-note { margin: .55rem 0 1rem; color: var(--muted); font-size: .9rem; }
+.story-status { margin-top: .65rem; color: var(--pale-gold); }
+.story-status:empty { display: none; }
+.story-reading > p { margin-top: .65rem; color: var(--muted); }
+
+.story-list article {
+  margin-top: 1rem;
+  padding-top: .85rem;
+  border-top: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.story-list h4 { margin: 0 0 .35rem; color: var(--gold); }
+.story-list p { white-space: pre-wrap; }
+
+@media (max-width: 700px) {
+  .mission-hero-grid,
+  .story-grid { grid-template-columns: minmax(0, 1fr); }
+
+  .mission-hero-grid h1 { font-size: clamp(2.7rem, 10vw, 4rem); }
+}
 
 .booking-grid {
   display: grid;

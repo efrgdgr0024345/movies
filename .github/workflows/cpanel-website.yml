@@ -22,6 +22,7 @@ jobs:
         run: |
           node --check dist/assets/navigation.js
           node --check dist/assets/film-stills.js
+          node --check dist/assets/stories.js
           node --check dist/assets/tickets.js
       - name: Check the PHP installer
         run: |
@@ -45,4 +46,4 @@ jobs:
         run: |
           gh release create "$GITHUB_REF_NAME" loader.php --verify-tag \
             --title "cPanel installer $GITHUB_REF_NAME" \
-            --notes "Upload loader.php to the movies folder under the document root for easyai.com.au. Open https://easyai.com.au/movies/loader.php, set your PIN, sign in and install the checked commit."
+            --notes "Upload loader.php to the movies folder under the document root for easyai.com.au. For an existing site, replace the file and sign in with your current PIN. For a new site, set your PIN on the first visit. Open https://easyai.com.au/movies/loader.php, check GitHub and install the checked commit."

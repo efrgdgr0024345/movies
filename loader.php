@@ -359,9 +359,9 @@ function moviesPost(string $key): string
     return is_string($_POST[$key] ?? null) ? $_POST[$key] : '';
 }
 
-function moviesRedirect(): never
+function moviesRedirect(string $anchor = ''): never
 {
-    header('Location: loader.php', true, 303);
+    header('Location: loader.php' . $anchor, true, 303);
     exit;
 }
 
@@ -370,10 +370,156 @@ function moviesEscape(string $value): string
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+function moviesSitePath(string $directory): array
+{
+    $root = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
+    $target = realpath($directory);
+    if ($root === false || $target !== $root . '/movies') {
+        throw new MoviesInstallerError('Upload loader.php into the movies folder under the document root for easyai.com.au.');
+    }
+    $https = in_array(strtolower((string) ($_SERVER['HTTPS'] ?? '')), ['on', '1'], true)
+        || (string) ($_SERVER['SERVER_PORT'] ?? '') === '443';
+    if (!$https && PHP_SAPI !== 'cli-server') {
+        throw new MoviesInstallerError('Open the website over HTTPS.');
+    }
+
+    return [$root, $target, $https];
+}
+
+function moviesStoryStore(string $storage, ?callable $change = null): array
+{
+    $lockPath = $storage . '/stories.lock';
+    $lock = is_link($lockPath) ? false : fopen($lockPath, 'c');
+    if ($lock === false) {
+        throw new MoviesInstallerError('Stories are temporarily unavailable.');
+    }
+
+    try {
+        if (!flock($lock, $change === null ? LOCK_SH : LOCK_EX)) {
+            throw new MoviesInstallerError('Stories are temporarily unavailable.');
+        }
+        $file = $storage . '/stories.json';
+        $state = moviesState($file);
+        $stories = $state['stories'] ?? [];
+        if ($change !== null) {
+            $stories = $change($stories);
+            moviesSave($file, ['stories' => $stories]);
+        }
+
+        return $stories;
+    } finally {
+        fclose($lock);
+    }
+}
+
+function moviesStoryResponse(int $status, array $payload): void
+{
+    http_response_code($status);
+    echo json_encode($payload, JSON_THROW_ON_ERROR);
+}
+
+function moviesStoriesApi(string $directory): void
+{
+    header('Content-Type: application/json; charset=utf-8');
+    header('Cache-Control: no-store');
+    header('X-Content-Type-Options: nosniff');
+
+    try {
+        [$root, $target] = moviesSitePath($directory);
+        $storage = moviesPrivateDirectory($root, $target);
+        if (!is_file($storage . '/deployment.json')) {
+            throw new MoviesInstallerError('Story sharing is temporarily unavailable.');
+        }
+        $method = $_SERVER['REQUEST_METHOD'] ?? 'GET';
+        if ($method === 'GET') {
+            $published = array_filter(moviesStoryStore($storage), static fn ($story) => $story['status'] === 'published');
+            usort($published, static fn ($a, $b) => $b['publishedAt'] <=> $a['publishedAt']);
+            $stories = array_map(static fn ($story) => ['name' => $story['name'], 'text' => $story['text']], $published);
+            moviesStoryResponse(200, ['stories' => $stories]);
+            return;
+        }
+        if ($method !== 'POST') {
+            header('Allow: GET, POST');
+            moviesStoryResponse(405, ['error' => 'This request is unavailable.']);
+            return;
+        }
+
+        $type = strtolower(trim(explode(';', $_SERVER['CONTENT_TYPE'] ?? '', 2)[0]));
+        if ($type !== 'application/json') {
+            moviesStoryResponse(415, ['error' => 'Use the story form to send your story.']);
+            return;
+        }
+        $body = file_get_contents('php://input', false, null, 0, 32769);
+        $input = is_string($body) && strlen($body) <= 32768 ? json_decode($body, true, 8) : null;
+        $name = is_string($input['name'] ?? null) ? trim($input['name']) : '';
+        $text = is_string($input['text'] ?? null) ? trim($input['text']) : '';
+        if (!preg_match('/\A.{1,1500}\z/us', $text) || !preg_match('/\A.{0,60}\z/u', $name)) {
+            moviesStoryResponse(422, ['error' => 'Enter a story of up to 1,500 characters and a name of up to 60 characters.']);
+            return;
+        }
+        moviesStoryStore($storage, static function (array $stories) use ($name, $text): array {
+            $pending = array_filter($stories, static fn ($story) => $story['status'] === 'pending');
+            if (count($pending) >= 200) {
+                throw new MoviesInstallerError('Story submissions are full for now. Please try again later.');
+            }
+            $stories[bin2hex(random_bytes(16))] = [
+                'name' => $name === '' ? 'Anonymous guest' : $name, 'text' => $text,
+                'status' => 'pending', 'publishedAt' => 0,
+            ];
+
+            return $stories;
+        });
+        moviesStoryResponse(201, ['submitted' => true]);
+    } catch (MoviesInstallerError $failure) {
+        moviesStoryResponse(503, ['error' => $failure->getMessage()]);
+    } catch (Throwable $failure) {
+        error_log('Movies stories: ' . $failure->getMessage());
+        moviesStoryResponse(503, ['error' => 'Story sharing is temporarily unavailable.']);
+    }
+}
+
+function moviesReviewStory(string $storage, string $id, string $action): string
+{
+    if (!preg_match('/\A[a-f0-9]{32}\z/', $id)) {
+        throw new MoviesInstallerError('Choose a story to review.');
+    }
+
+    moviesStoryStore($storage, static function (array $stories) use ($id, $action): array {
+        $story = $stories[$id] ?? null;
+        if ($story === null) {
+            throw new MoviesInstallerError('That story is no longer in the queue.');
+        }
+        if ($action === 'publish-story' && $story['status'] === 'pending') {
+            $stories[$id]['status'] = 'published';
+            $stories[$id]['publishedAt'] = time();
+        } elseif ($action === 'unpublish-story' && $story['status'] === 'published') {
+            $stories[$id]['status'] = 'pending';
+            $stories[$id]['publishedAt'] = 0;
+        } elseif ($action === 'discard-story') {
+            if ($story['status'] !== 'pending') {
+                throw new MoviesInstallerError('Return the story to review before discarding it.');
+            }
+            unset($stories[$id]);
+        }
+
+        return $stories;
+    });
+
+    return match ($action) {
+        'publish-story' => 'Story published.',
+        'unpublish-story' => 'Story returned to review.',
+        'discard-story' => 'Story discarded.',
+    };
+}
+
 function moviesLoader(string $directory, ?callable $request = null): void
 {
     $request ??= 'moviesRequest';
     ini_set('display_errors', '0');
+    if (($_GET['stories'] ?? null) === '1') {
+        moviesStoriesApi($directory);
+        return;
+    }
     header('Cache-Control: no-store');
     header('Content-Type: text/html; charset=utf-8');
     header('Content-Security-Policy: default-src \'none\'; style-src \'unsafe-inline\'; form-action \'self\'; frame-ancestors \'none\'; base-uri \'none\'');
@@ -388,18 +534,10 @@ function moviesLoader(string $directory, ?callable $request = null): void
     $current = null;
     $selection = null;
     $lock = null;
+    $stories = [];
 
     try {
-        $root = realpath($_SERVER['DOCUMENT_ROOT'] ?? '');
-        $target = realpath($directory);
-        if ($root === false || $target !== $root . '/movies') {
-            throw new MoviesInstallerError('Upload loader.php into the movies folder under the document root for easyai.com.au.');
-        }
-        $https = in_array(strtolower((string) ($_SERVER['HTTPS'] ?? '')), ['on', '1'], true)
-            || (string) ($_SERVER['SERVER_PORT'] ?? '') === '443';
-        if (!$https && PHP_SAPI !== 'cli-server') {
-            throw new MoviesInstallerError('Open the installer over HTTPS.');
-        }
+        [$root, $target, $https] = moviesSitePath($directory);
         if (!extension_loaded('curl') || !class_exists(ZipArchive::class)) {
             throw new MoviesInstallerError('Enable the curl and zip PHP extensions in cPanel.');
         }
@@ -437,6 +575,10 @@ function moviesLoader(string $directory, ?callable $request = null): void
         }
         $signedIn = $configured && ($_SESSION['signedInUntil'] ?? 0) > time();
         $ready = true;
+        if ($signedIn && isset($_SESSION['storyNotice'])) {
+            $notice = $_SESSION['storyNotice'];
+            unset($_SESSION['storyNotice']);
+        }
 
         if (($_SERVER['REQUEST_METHOD'] ?? '') === 'POST') {
             if (!hash_equals($_SESSION['csrf'], moviesPost('csrf'))) {
@@ -495,6 +637,10 @@ function moviesLoader(string $directory, ?callable $request = null): void
                 $current = $sha;
                 $notice = 'The checked release is installed.';
             }
+            if ($current !== null && in_array($action, ['publish-story', 'unpublish-story', 'discard-story'], true)) {
+                $_SESSION['storyNotice'] = moviesReviewStory($storage, moviesPost('story_id'), $action);
+                moviesRedirect('#review-stories');
+            }
         }
     } catch (Throwable $failure) {
         $error = $failure instanceof MoviesInstallerError
@@ -510,6 +656,14 @@ function moviesLoader(string $directory, ?callable $request = null): void
         }
     }
 
+    if ($signedIn && $current !== null) {
+        try {
+            $stories = array_reverse(moviesStoryStore($storage), true);
+        } catch (Throwable $failure) {
+            $error = $error ?: 'Story review is temporarily unavailable.';
+            error_log('Movies stories: ' . $failure->getMessage());
+        }
+    }
     if ($signedIn && ($_SESSION['selection']['until'] ?? 0) > time()) {
         $selection = $_SESSION['selection']['sha'];
     }
@@ -534,6 +688,10 @@ function moviesLoader(string $directory, ?callable $request = null): void
     :focus-visible { outline:3px solid #f6c774; outline-offset:3px }
     a { color:#f6c774 }
     code { overflow-wrap:anywhere }
+    .story-review { margin-top:2rem; padding-top:1rem; border-top:1px solid #4a4353 }
+    .story-review article { margin:1rem 0; padding:1rem; border:1px solid #4a4353; border-radius:.75rem }
+    .story-review article p { margin:0 0 .65rem; white-space:pre-wrap; overflow-wrap:anywhere }
+    .story-review form { margin:0 }
     .error { color:#ffbfc6 }
     .notice { color:#b9efcc }
   </style>
@@ -585,6 +743,33 @@ function moviesLoader(string $directory, ?callable $request = null): void
       <button name="action" value="check">Check GitHub</button>
       <button name="action" value="signout">Lock installer</button>
     </form>
+    <?php if ($current !== null): ?>
+      <section class="story-review" id="review-stories" aria-labelledby="story-review-title">
+        <h2 id="story-review-title">Review community stories</h2>
+        <p>Published stories appear on the Missions page.</p>
+        <?php foreach (['pending' => 'Awaiting review', 'published' => 'Published'] as $status => $heading): ?>
+          <h3><?= $heading ?></h3>
+          <?php $group = array_filter($stories, static fn ($story) => $story['status'] === $status) ?>
+          <?php if ($group === []): ?><p>No stories here yet.</p><?php endif ?>
+          <?php foreach ($group as $id => $story): ?>
+            <article>
+              <p><strong><?= moviesEscape($story['name']) ?></strong></p>
+              <p><?= moviesEscape($story['text']) ?></p>
+              <form method="post" action="loader.php#review-stories">
+                <input type="hidden" name="csrf" value="<?= $csrf ?>">
+                <input type="hidden" name="story_id" value="<?= moviesEscape($id) ?>">
+                <?php if ($status === 'pending'): ?>
+                  <button name="action" value="publish-story">Publish story</button>
+                  <button name="action" value="discard-story">Discard story</button>
+                <?php else: ?>
+                  <button name="action" value="unpublish-story">Return to review</button>
+                <?php endif ?>
+              </form>
+            </article>
+          <?php endforeach ?>
+        <?php endforeach ?>
+      </section>
+    <?php endif ?>
   <?php endif ?>
 </main>
 </body>

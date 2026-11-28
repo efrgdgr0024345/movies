@@ -12,7 +12,7 @@ import tempfile
 import time
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
-from urllib.request import HTTPCookieProcessor, build_opener
+from urllib.request import HTTPCookieProcessor, Request, build_opener
 from zipfile import ZIP_DEFLATED, ZipFile
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -64,6 +64,20 @@ class Browser:
         csrf = re.search(r'name="csrf" value="([a-f0-9]+)"', page).group(1)
         return self.request(self.loader, {"csrf": csrf, "action": action, **fields}).decode()
 
+    def stories(self, fields=None):
+        if fields is None:
+            return 200, json.loads(self.request("loader.php?stories=1"))
+        request = Request(
+            self.origin + "loader.php?stories=1",
+            data=json.dumps(fields).encode(),
+            headers={"Content-Type": "application/json"},
+        )
+        try:
+            with self.client.open(request, timeout=10) as response:
+                return response.status, json.load(response)
+        except HTTPError as error:
+            return error.code, json.load(error)
+
 
 def confirm_site(browser, sha):
     for route, name in ROUTES.items():
@@ -73,12 +87,42 @@ def confirm_site(browser, sha):
         assert browser.request(route) == expected, route
     assets = (
         "home-wide.webp", "home-phone-splash.webp", "home-tablet-splash.webp", "site.css", "navigation.js", "tickets.js",
-        "film-stills.js", "film-lebanon.webp", "perth-foreshore-food-trucks.webp",
-        "fremantle-food-trucks.webp",
+        "film-stills.js", "film-lebanon.webp", "stories.js",
+        "fremantle-market-vendors.webp", "fremantle-food-trucks.webp",
     )
     for asset in assets:
         expected = (ROOT / "dist/assets" / asset).read_bytes()
         assert browser.request(f"assets/{sha}/{asset}") == expected, asset
+
+
+def exercise_stories(host):
+    guest = Browser(host.origin.removesuffix("/movies/"))
+    assert guest.stories() == (200, {"stories": []})
+    assert guest.stories({"text": "   "})[0] == 422
+    story = {"name": "Guest <Perth>", "text": "We shared a meal and talked about our favourite films."}
+    assert guest.stories(story) == (201, {"submitted": True})
+    assert guest.stories() == (200, {"stories": []})
+
+    review = host.page()
+    assert "Review community stories" in review and "Guest &lt;Perth&gt;" in review
+    assert story["text"] in review
+    assert story["text"] not in guest.page()
+    story_id = re.search(r'name="story_id" value="([a-f0-9]{32})"', review).group(1)
+    rejected = guest.form(guest.page(), "publish-story", story_id=story_id)
+    assert "Sign in with your PIN" in rejected
+    assert guest.stories() == (200, {"stories": []})
+
+    published = host.form(review, "publish-story", story_id=story_id)
+    assert "Story published." in published
+    assert guest.stories() == (200, {"stories": [story]})
+    returned = host.form(published, "unpublish-story", story_id=story_id)
+    assert "Story returned to review." in returned
+    assert guest.stories() == (200, {"stories": []})
+
+    discarded = host.form(returned, "discard-story", story_id=story_id)
+    assert "Story discarded." in discarded and story["text"] not in host.page()
+    assert guest.stories() == (200, {"stories": []})
+    print("Story submissions, host-only review, publication and removal passed")
 
 
 def exercise(browser, workspace, document_root, live):
@@ -137,6 +181,7 @@ def exercise(browser, workspace, document_root, live):
         assert browser.request(f"assets/{FIRST}/site.css") == browser.request(f"assets/{SECOND}/site.css")
         installed = updated
 
+    exercise_stories(browser)
     locked = browser.form(installed, "signout")
     assert "Sign in" in locked and "Install this checked commit" not in locked
     storage, = workspace.glob(".outdoor-cultural-movies-*")

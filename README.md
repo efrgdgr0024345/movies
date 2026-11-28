@@ -16,6 +16,14 @@ The installer uses PHP 8.2 or newer with cURL, ZIP and sessions. The server need
 
 Edit the website in `dist/`. To change the shared menu, edit `templates/site-header.html` and run `python3 tools/render_header.py`. Run `python3 tools/release_manifest.py` before committing. After the `cpanel-website` GitHub check passes on `main`, sign in to the existing installer, check GitHub and review the new commit. Each update installs the four static pages and their verified, commit-specific assets. A folder containing unrelated pages is preserved.
 
+## Community stories
+
+For an existing installation, replace the uploaded `movies/loader.php` with the [latest checked loader](https://github.com/efrgdgr0024345/movies/releases/latest/download/loader.php) to enable story sharing. Sign in with the existing PIN and install the checked website commit.
+
+Guests use **Share your story** on Missions. Their story and optional display name are stored privately on the hosting server. Hosts publish, return, or discard submissions under **Review community stories** in the installer. Published stories appear on Missions.
+
+The later LLM moderation follow-up is [GitHub issue #1](https://github.com/efrgdgr0024345/movies/issues/1). The repository instructions carry the reminder forward whenever we work on stories again.
+
 ## Local checks
 
 ```sh

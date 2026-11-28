@@ -10,6 +10,7 @@
   <link rel="icon" type="image/png" href="../assets/reel.png">
   <link rel="stylesheet" href="../assets/site.css">
   <script src="../assets/navigation.js" defer></script>
+  <script src="../assets/stories.js" defer></script>
 
 </head>
 <body>
@@ -55,10 +56,16 @@
   <!-- shared-header:end -->
   <main id="main" tabindex="-1">
     <section class="interior-hero interior-hero--missions" aria-labelledby="page-title">
-      <img class="interior-image" src="../assets/perth-foreshore-food-trucks.webp" width="1320" height="743" alt="" fetchpriority="high">
-      <div class="shell hero-copy">
-        <h1 id="page-title">Sharing a meal.<br><em>Sharing a story.</em></h1>
-        <p>Neighbours bring recipes they love, cook beside someone from another culture, then sit down as one community to watch a film under the Perth sky.</p>
+      <div class="shell mission-hero-grid">
+        <div class="hero-copy">
+          <h1 id="page-title">Sharing a meal.<br><em>Sharing a story.</em></h1>
+          <p>Neighbours bring recipes they love, cook beside someone from another culture, then sit down as one community to watch a film under the Perth sky.</p>
+          <a class="text-link" href="#share-story">Share your story <span class="link-arrow" aria-hidden="true">↓</span></a>
+        </div>
+        <figure class="market-photo">
+          <img src="../assets/fremantle-market-vendors.webp" width="1320" height="990" alt="Food vendors behind a red counter as shoppers pass through Fremantle Markets" fetchpriority="high">
+          <figcaption>Food vendors at Fremantle Markets. Photo by -wuppertaler, resized. <a href="https://commons.wikimedia.org/wiki/File:AUS_Perth,_Fremantle,_Fremantle_Markets_006.jpg">Source</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></figcaption>
+        </figure>
       </div>
     </section>
     <section class="shell content-section" aria-labelledby="mission-steps">
@@ -97,6 +104,30 @@
           <p>A Lebanese cook shows a Filipino-Australian volunteer how to shape kibbeh at a food truck. They pass the plates around a shared table, then a local Indian community group introduces a favourite film. At the next screening, the groups can swap roles.</p>
           <p>Perth already has a tradition of gathering around food trucks. You can see it on the foreshore at Sir James Mitchell Park. <a href="https://southperth.wa.gov.au/discover/whats-on/Events/events-detail/2026/11/12/default-calendar/south-perth-streats">South Perth StrEATs</a></p>
           <a class="text-link" href="../events/">Explore the sample programme <span class="link-arrow" aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+    <section class="shell stories-section" id="share-story" aria-labelledby="stories-title" data-stories-url="../loader.php?stories=1">
+      <div class="section-heading">
+        <h2 id="stories-title">Share your story</h2>
+        <p>Tell us about someone you met at a screening and the moment you connected.</p>
+      </div>
+      <p class="story-status" role="status" data-stories-status hidden></p>
+      <noscript><p>Enable JavaScript to submit or read stories.</p></noscript>
+      <div class="story-grid" data-stories-content hidden>
+        <form class="story-card story-form" method="post">
+          <label for="story-name">Name or nickname <span>(optional)</span></label>
+          <input id="story-name" name="name" type="text" maxlength="60" autocomplete="nickname">
+          <label for="story-text">Your story</label>
+          <textarea id="story-text" name="text" rows="6" maxlength="1500" required aria-describedby="story-note"></textarea>
+          <p class="story-note" id="story-note">A host reviews each story before it can appear here. Up to 1,500 characters.</p>
+          <button class="button" type="submit">Send story <span class="link-arrow" aria-hidden="true">→</span></button>
+          <p class="story-status" role="status" data-stories-feedback></p>
+        </form>
+        <div class="story-card story-reading" aria-labelledby="published-stories">
+          <h3 id="published-stories">Stories from our screenings</h3>
+          <p data-stories-empty>Published stories will appear here after review.</p>
+          <div class="story-list" data-stories-list></div>
         </div>
       </div>
     </section>
