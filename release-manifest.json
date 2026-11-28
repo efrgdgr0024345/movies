@@ -1,5 +1,6 @@
 {
   "schema": 1,
+  "loader_sha256": "0ca72a97cfb5099cc4244423cd1218186b70343cfb510eb654e91671f671c61d",
   "files": {
     "assets/booking-client.js": "b87ccc73d2657ac044b252ebcab7fcf315fd55b7ba0a55a4a0d2f3bc9296e976",
     "assets/bookings.css": "43aba98154163ef0c994b5c6202e31e1bfd6260c5ac6dbeb0a36bdfecfca5f03",

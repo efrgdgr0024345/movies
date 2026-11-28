@@ -93,7 +93,7 @@ function moviesArchiveFile(ZipArchive $zip, string $path, int $limit): string
     return $bytes;
 }
 
-function moviesPayload(callable $request, string $sha, string $storage): array
+function moviesPayload(callable $request, string $sha, string $storage, string $loaderPath): array
 {
     $sha = moviesSha($sha);
     $archive = $request('https://codeload.github.com/' . MOVIES_REPOSITORY . "/zip/$sha", MOVIES_MAX_RELEASE);
@@ -124,6 +124,24 @@ function moviesPayload(callable $request, string $sha, string $storage): array
             || count($files) > 128
             || array_diff(MOVIES_REQUIRED_PAGES, array_keys($files))) {
             throw new MoviesInstallerError('The verified commit has an incomplete release manifest.');
+        }
+
+        if (array_key_exists('loader_sha256', $manifest)) {
+            $digest = $manifest['loader_sha256'];
+            if (!is_string($digest) || !preg_match('/\A[a-f0-9]{64}\z/', $digest)) {
+                throw new MoviesInstallerError('The release has an invalid installer checksum.');
+            }
+            if (is_link($loaderPath) || !is_file($loaderPath)) {
+                throw new MoviesInstallerError('The existing installer cannot be updated safely.');
+            }
+            if (hash_file('sha256', $loaderPath) !== $digest) {
+                $updated = moviesArchiveFile($zip, $root . 'loader.php', 1048576);
+                if (!str_starts_with($updated, "<?php\n") || !hash_equals($digest, hash('sha256', $updated))) {
+                    throw new MoviesInstallerError('The installer update failed its integrity check.');
+                }
+                // The new installer validates the site layout on the next request.
+                return ['loader' => $updated];
+            }
         }
 
         $remaining = MOVIES_MAX_RELEASE;
@@ -229,14 +247,15 @@ function moviesState(string $path): array
     return $state;
 }
 
-function moviesAtomicWrite(string $path, string $bytes, int $mode): void
+function moviesAtomicWrite(string $path, string $bytes, int $mode, ?string $staging = null): void
 {
-    $temporary = tempnam(dirname($path), '.movies-');
+    $staging ??= dirname($path);
+    $temporary = tempnam($staging, '.movies-');
     if ($temporary === false) {
         throw new MoviesInstallerError('The server could not create a staging file.');
     }
     try {
-        if (dirname($temporary) !== dirname($path)
+        if (dirname($temporary) !== $staging
             || file_put_contents($temporary, $bytes) !== strlen($bytes)
             || !chmod($temporary, $mode)
             || !rename($temporary, $path)) {
@@ -246,6 +265,21 @@ function moviesAtomicWrite(string $path, string $bytes, int $mode): void
         if (is_file($temporary)) {
             unlink($temporary);
         }
+    }
+}
+
+function moviesUpdateLoader(string $path, string $storage, string $bytes): void
+{
+    $destination = stat(dirname($path));
+    $private = stat($storage);
+    $previous = file_get_contents($path);
+    if ($destination === false || $private === false || $destination['dev'] !== $private['dev'] || !is_string($previous)) {
+        throw new MoviesInstallerError('The installer cannot be replaced atomically. Upload the checked loader.php in cPanel.');
+    }
+    moviesAtomicWrite($storage . '/loader-previous.php', $previous, 0600);
+    moviesAtomicWrite($path, $bytes, 0644, $storage);
+    if (function_exists('opcache_invalidate')) {
+        opcache_invalidate($path, true);
     }
 }
 
@@ -1547,6 +1581,10 @@ function moviesLoader(string $directory, ?callable $request = null, ?callable $s
             $notice = $_SESSION['ticketNotice'];
             unset($_SESSION['ticketNotice']);
         }
+        if ($signedIn && isset($_SESSION['loaderNotice'])) {
+            $notice = 'Installer updated. Continue with the checked website commit below.';
+            unset($_SESSION['loaderNotice']);
+        }
         if (($_GET['marketing'] ?? null) === '1' && ($_SERVER['REQUEST_METHOD'] ?? '') === 'GET') {
             if (!$signedIn || $current === null) {
                 http_response_code(403);
@@ -1608,7 +1646,15 @@ function moviesLoader(string $directory, ?callable $request = null, ?callable $s
                     throw new MoviesInstallerError('Check GitHub and review the commit again before installing.');
                 }
                 $sha = moviesSha($choice['sha']);
-                moviesInstall($target, $storage, $sha, moviesPayload($request, $sha, $storage));
+                $loaderPath = $target . '/loader.php';
+                $payload = moviesPayload($request, $sha, $storage, $loaderPath);
+                if (isset($payload['loader'])) {
+                    moviesUpdateLoader($loaderPath, $storage, $payload['loader']);
+                    $_SESSION['selection'] = ['sha' => $sha, 'until' => time() + 600];
+                    $_SESSION['loaderNotice'] = true;
+                    moviesRedirect();
+                }
+                moviesInstall($target, $storage, $sha, $payload);
                 $current = $sha;
                 $notice = 'The checked release is installed.';
             }

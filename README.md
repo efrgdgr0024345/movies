@@ -14,6 +14,10 @@ The installer uses PHP 8.2 or newer with cURL, ZIP and sessions. The server need
 
 ## Updates
 
+For sites serving a loader older than v1.3.0, replace `movies/loader.php` once through cPanel File Manager using the [latest checked loader](https://github.com/efrgdgr0024345/movies/releases/latest/download/loader.php). Keep using your existing installer PIN.
+
+With v1.3.0 or newer, **Install this checked commit** compares the running installer file to the checksum in the reviewed GitHub commit. If the installer changes, it saves the previous copy in private storage as `loader-previous.php`, replaces the installer and reloads the review page. Click **Install this checked commit** again to finish the website update. Both steps use the same GitHub commit. The website and private staging directories need to be on the same filesystem for the installer to replace itself atomically.
+
 Edit the website in `dist/`. To change the shared menu, edit `templates/site-header.html` and run `python3 tools/render_header.py`. To change the booking backend, edit `src/` and run `python3 tools/build_loader.py` to rebuild the standalone installer. Run `python3 tools/release_manifest.py` before committing site changes. After the `cpanel-website` GitHub check passes on `main`, sign in to the installer, check GitHub and review the new commit. Each update installs the five static pages and their verified, commit-specific assets. A folder containing unrelated pages is preserved.
 
 ## Community stories

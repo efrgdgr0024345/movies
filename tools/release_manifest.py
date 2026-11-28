@@ -28,7 +28,8 @@ def build():
     if any(page not in files for page in PAGES):
         raise SystemExit("The release must contain all website pages")
 
-    return json.dumps({"schema": 1, "files": files}, indent=2) + "\n"
+    loader_digest = hashlib.sha256((ROOT / "loader.php").read_bytes()).hexdigest()
+    return json.dumps({"schema": 1, "loader_sha256": loader_digest, "files": files}, indent=2) + "\n"
 
 
 def main():

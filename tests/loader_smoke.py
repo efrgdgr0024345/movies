@@ -1,5 +1,6 @@
 """Exercise the standalone installer in a temporary cPanel-style subfolder."""
 import argparse
+import hashlib
 from http.cookiejar import CookieJar
 import json
 import os
@@ -32,10 +33,25 @@ ROUTES = {
 }
 
 
-def fixture_archive(workspace, sha, *, corrupt=False):
+def fixture_loader(sha):
+    loader = (ROOT / "loader.php").read_bytes()
+    if sha == SECOND:
+        loader = loader.replace(b"'portal/index.html'];", b"'portal/index.html', 'extra/index.html'];", 1)
+    return loader
+
+
+def fixture_archive(workspace, sha, *, corrupt=False, corrupt_loader=False):
     path = workspace / (sha + ("-bad" if corrupt else "") + ".zip")
     with ZipFile(path, "w", ZIP_DEFLATED) as archive:
-        archive.write(MANIFEST, f"movies-{sha}/release-manifest.json")
+        loader = fixture_loader(sha)
+        manifest = json.loads(MANIFEST.read_text())
+        manifest["loader_sha256"] = hashlib.sha256(loader).hexdigest()
+        if sha == SECOND:
+            extra = b"<h1>New page</h1>"
+            manifest["files"]["extra/index.html"] = hashlib.sha256(extra).hexdigest()
+            archive.writestr(f"movies-{sha}/dist/extra/index.html", extra)
+        archive.writestr(f"movies-{sha}/release-manifest.json", json.dumps(manifest))
+        archive.writestr(f"movies-{sha}/loader.php", loader + (b"tampered" if corrupt_loader else b""))
         for name in FILES:
             data = (ROOT / "dist" / name).read_bytes()
             if corrupt and name == "index.html":
@@ -178,9 +194,23 @@ def exercise(browser, workspace, document_root, live):
     confirm_site(browser, sha)
 
     if not live:
+        loader = document_root / "movies/loader.php"
+        fixture_archive(workspace, SECOND, corrupt_loader=True)
         review = browser.form(installed, "check")
-        updated = browser.form(review, "install", commit=SECOND)
+        rejected = browser.form(review, "install", commit=SECOND)
+        assert "installer update failed its integrity check" in rejected
+        assert loader.read_bytes() == fixture_loader(FIRST)
+        fixture_archive(workspace, SECOND)
+        review = browser.form(installed, "check")
+        continued = browser.form(review, "install", commit=SECOND)
+        assert "Installer updated" in continued
+        assert loader.read_bytes() == fixture_loader(SECOND)
+        assert not (document_root / "movies/extra/index.html").exists()
+        assert (next(workspace.glob(".outdoor-cultural-movies-*")) / "loader-previous.php").read_bytes() == fixture_loader(FIRST)
+        github_fixture(workspace, FIRST)
+        updated = browser.form(continued, "install", commit=SECOND)
         assert "The checked release is installed" in updated, updated
+        assert browser.request("extra/") == b"<h1>New page</h1>"
         confirm_site(browser, SECOND)
         assert browser.request(f"assets/{FIRST}/site.css") == browser.request(f"assets/{SECOND}/site.css")
         installed = updated
