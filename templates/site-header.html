@@ -1,0 +1,37 @@
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand header-brand" href="${base}" aria-label="Outdoor Cultural Movies home">
+        <svg class="reel-icon" aria-hidden="true" viewBox="0 0 40 40">
+          <circle cx="20" cy="20" r="19" fill="currentColor"/>
+          <circle cx="20" cy="20" r="16.75" fill="none" stroke="#121630" stroke-width="1"/>
+          <g fill="#121630">
+            <circle cx="20" cy="10.5" r="4.25"/><circle cx="29" cy="17" r="4.25"/><circle cx="25.5" cy="27.8" r="4.25"/>
+            <circle cx="14.5" cy="27.8" r="4.25"/><circle cx="11" cy="17" r="4.25"/><circle cx="20" cy="20" r="2"/>
+          </g>
+        </svg>
+        <span class="header-name">Outdoor <em>Cultural</em><span>Movies</span></span>
+      </a>
+      <a class="quick-ticket ticket-link" href="${base}tickets/"${tickets_active} aria-label="Buy tickets">
+        <svg class="ticket-icon" aria-hidden="true" viewBox="0 0 34 28" fill="none">
+          <path d="M3 6h28v4a4 4 0 0 0 0 8v4H3v-4a4 4 0 0 0 0-8V6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+          <path d="M22.5 7v2m0 3v2m0 3v2m0 2v1" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/>
+        </svg>
+        <span>Tickets</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" hidden>
+        <span class="menu-glyph" aria-hidden="true"></span><span class="visually-hidden">Menu</span>
+      </button>
+      <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
+        <a href="${base}" class="nav-link"${home_active}>Home</a>
+        <a href="${base}events/" class="nav-link"${events_active}>Events</a>
+        <a href="${base}missions/" class="nav-link"${missions_active}>Missions</a>
+        <a href="${base}tickets/" class="nav-link ticket-link"${tickets_active}>
+          <svg class="ticket-icon" aria-hidden="true" viewBox="0 0 34 28" fill="none">
+            <path d="M3 6h28v4a4 4 0 0 0 0 8v4H3v-4a4 4 0 0 0 0-8V6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M22.5 7v2m0 3v2m0 3v2m0 2v1" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/>
+          </svg>
+          <span>Buy Tickets</span>
+        </a>
+      </nav>
+    </div>
+  </header>

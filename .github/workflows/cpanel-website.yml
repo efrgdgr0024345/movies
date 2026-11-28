@@ -14,6 +14,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Check the shared site header
+        run: python3 tools/render_header.py --check
       - name: Check the release manifest
         run: python3 tools/release_manifest.py --check
       - name: Check the website scripts

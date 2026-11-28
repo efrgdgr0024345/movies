@@ -27,6 +27,6 @@ document.addEventListener("pointerdown", (event) => {
   }
 });
 
-window.matchMedia("(max-width: 810px)").addEventListener("change", () => {
-  setMenuOpen(false);
+window.addEventListener("resize", () => {
+  if (!menuToggle.getClientRects().length) setMenuOpen(false);
 });

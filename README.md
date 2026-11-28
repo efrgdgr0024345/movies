@@ -14,7 +14,7 @@ The installer uses PHP 8.2 or newer with cURL, ZIP and sessions. The server need
 
 ## Updates
 
-Edit the website in `dist/`, run `python3 tools/release_manifest.py` and commit the changes and updated manifest. After the `cpanel-website` GitHub check passes on `main`, sign in to the existing installer, check GitHub and review the new commit. Each update installs the four static pages and their verified, commit-specific assets. A folder containing unrelated pages is preserved.
+Edit the website in `dist/`. To change the shared menu, edit `templates/site-header.html` and run `python3 tools/render_header.py`. Run `python3 tools/release_manifest.py` before committing. After the `cpanel-website` GitHub check passes on `main`, sign in to the existing installer, check GitHub and review the new commit. Each update installs the four static pages and their verified, commit-specific assets. A folder containing unrelated pages is preserved.
 
 ## Local checks
 
