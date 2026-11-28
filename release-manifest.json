@@ -14,8 +14,6 @@
     "assets/fraunces-italic.woff2": "23712db611d0799df860504f0e6626ade20588fab2b8f4882d0e711a330da1b7",
     "assets/fraunces-license.txt": "6732d6cc72c5d09292ff754dc1f39d9ea14918f74e87a17afa3f00a5120c3d48",
     "assets/fraunces.woff2": "3a1de7711d147bad4422825045f87597fd77cca72e7c96d3b0a81735d00dda82",
-    "assets/fremantle-food-trucks.webp": "70ac30b39003a4574cba080867ac9cbda1cc9c7804d39e41939e2ee728402914",
-    "assets/fremantle-market-vendors.webp": "51abc22f67c5fce3ee77db31aaee58f8c9abf1494725f305e9f68727e2ec1705",
     "assets/home-phone-splash-small.webp": "7aa96f0dcb7af6b7344e299d9064f8c943fa11fe12371657852856457a141a71",
     "assets/home-phone-splash.webp": "f3d2457a523ad110ee3bb05987f631b11c4ed8a9322ec6fa58c606eb3fa6b7fc",
     "assets/home-tablet-splash.webp": "bfab4b9f1ef83d093000468a10f3e7decada28e94717a71119bb6cfe79e29fdc",
@@ -24,13 +22,15 @@
     "assets/italian-screening.webp": "8a66edb85c866607f2585c67dcc25b8f2ab0b1fd90b52bb1606ce766621c7496",
     "assets/lebanese-stall.webp": "5d63f559ba2006d035a56d9a454211bef9acae022365e9144feaf012bf5b05ed",
     "assets/navigation.js": "89ce0a0d1cb5743f33da42159c4698b7fb586473330b533f259d06ba65b5613c",
+    "assets/perth-food-cart.webp": "813f561671c32653a9880c27983720c7926231cdb478eae2f12a92ce0e51c0d9",
     "assets/reel.png": "2112353bb66b974dc93c106b829ba721a7b4cfea0479ea9a32a8edf1cf9db9d1",
-    "assets/site.css": "db7d1e8392cf5c8a2e537878ef17528a73f39cef8ece43d63735da6492693af8",
+    "assets/sharing-at-food-cart.webp": "43541fce8d73971f1fe00e1b148d7e9b2476f3bb968ba353a3af036dcb68063b",
+    "assets/site.css": "4e653fafba8cf9b66830d54c999ef18361c639b87a6555b5758196710c2d63c4",
     "assets/stories.js": "1626a49dbdbe091cdb8ce28b7947c73559c272d0630e63af37c6d86a70e34f54",
     "assets/tickets.js": "1e9cb5beed90bd0ec89a6582bf722e6892f40aee94f232926c6ce1ffa7ee9c3f",
     "events/index.html": "e32f425e659749c5e3ee201d7d1ee19489e7c0e969e418e236881bfe7e6dca2a",
     "index.html": "654d85910bc47ad302dd64b242f271534d1e35da9d0c2436341bccef7fb2c29e",
-    "missions/index.html": "5f9c9cd69702521bf8713bf695a5fd681e9df08ed2f659be68ec3b3a505e7639",
+    "missions/index.html": "e42a9f6475acc6eb96f1d77c616be0b509c5fdf716b39948c37bda5fe1e951f2",
     "tickets/index.html": "e6ad8bc3ace946245c63580b7eef747ef909ea99415aa666235bea80ac7eddba"
   }
 }

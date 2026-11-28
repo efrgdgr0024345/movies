@@ -88,7 +88,7 @@ def confirm_site(browser, sha):
     assets = (
         "home-wide.webp", "home-phone-splash.webp", "home-tablet-splash.webp", "site.css", "navigation.js", "tickets.js",
         "film-stills.js", "film-lebanon.webp", "stories.js",
-        "fremantle-market-vendors.webp", "fremantle-food-trucks.webp",
+        "perth-food-cart.webp", "sharing-at-food-cart.webp",
     )
     for asset in assets:
         expected = (ROOT / "dist/assets" / asset).read_bytes()

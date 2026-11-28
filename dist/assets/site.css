@@ -401,9 +401,7 @@ h3 {
 .mission-hero-grid h1 { max-width: 19ch; font-size: clamp(2.8rem, 5.2vw, 5.15rem); }
 .mission-hero-grid .text-link { margin-top: .65rem; }
 
-.market-photo { margin: 0; }
-
-.market-photo img {
+.market-photo {
   display: block;
   width: 100%;
   height: auto;
@@ -580,18 +578,6 @@ h3 {
   margin-top: .22em;
   color: var(--gold);
 }
-
-.feature-grid figure { margin: 0; }
-
-.feature-grid figcaption,
-.market-photo figcaption {
-  margin-top: .65rem;
-  color: var(--muted);
-  font-size: .86rem;
-}
-
-.feature-grid figcaption a,
-.market-photo figcaption a { text-underline-offset: .2em; }
 
 .stories-section {
   padding-block: clamp(1.9rem, 5vw, 4.35rem);
