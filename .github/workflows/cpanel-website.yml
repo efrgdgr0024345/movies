@@ -19,6 +19,7 @@ jobs:
       - name: Check the website scripts
         run: |
           node --check dist/assets/navigation.js
+          node --check dist/assets/film-stills.js
           node --check dist/assets/tickets.js
       - name: Check the PHP installer
         run: |

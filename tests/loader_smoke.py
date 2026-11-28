@@ -71,7 +71,12 @@ def confirm_site(browser, sha):
             b"./assets/", f"./assets/{sha}/".encode()
         )
         assert browser.request(route) == expected, route
-    for asset in ("home-wide.webp", "home-portrait.webp", "site.css", "navigation.js", "tickets.js"):
+    assets = (
+        "home-wide.webp", "home-portrait.webp", "site.css", "navigation.js", "tickets.js",
+        "film-stills.js", "film-lebanon.webp", "perth-foreshore-food-trucks.webp",
+        "fremantle-food-trucks.webp",
+    )
+    for asset in assets:
         expected = (ROOT / "dist/assets" / asset).read_bytes()
         assert browser.request(f"assets/{sha}/{asset}") == expected, asset
 

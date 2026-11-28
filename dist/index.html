@@ -10,7 +10,7 @@
   <link rel="icon" type="image/png" href="./assets/reel.png">
   <link rel="stylesheet" href="./assets/site.css">
   <script src="./assets/navigation.js" defer></script>
-
+  <script src="./assets/film-stills.js" defer></script>
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main">Skip to content</a>
@@ -37,16 +37,22 @@
   </header>
   <main id="main" tabindex="-1">
     <section class="home-hero" aria-labelledby="home-title">
-      <picture class="home-art">
-        <source media="(max-aspect-ratio: 9/10)"
-          srcset="./assets/home-portrait-small.webp 710w, ./assets/home-portrait.webp 1053w" sizes="100vw">
-        <img src="./assets/home-wide.webp" srcset="./assets/home-wide-small.webp 1160w, ./assets/home-wide.webp 1671w"
-          sizes="100vw" width="1671" height="941" alt="" fetchpriority="high">
-      </picture>
+      <div class="home-artwork">
+        <picture class="home-art">
+          <source media="(max-aspect-ratio: 9/10)"
+            srcset="./assets/home-portrait-small.webp 710w, ./assets/home-portrait.webp 1054w" sizes="100vw">
+          <img src="./assets/home-wide.webp" srcset="./assets/home-wide-small.webp 1160w, ./assets/home-wide.webp 1671w"
+            sizes="100vw" width="1671" height="941"
+            alt="A diverse audience, including a woman in a teal hijab, watches an outdoor movie on the Perth foreshore." fetchpriority="high">
+        </picture>
+        <div class="projection" aria-hidden="true"></div>
+      </div>
       <div class="visually-hidden">
         <h1 id="home-title">Outdoor Cultural Movies</h1>
         <p>Films • Food • Culture • Community. Under the Perth Sky.</p>
+        <p id="projection-description">The cinema screen shows an opening First Nations scene and original stills inspired by stories from Lebanon, India, Vietnam, Italy, Samoa and Ethiopia.</p>
       </div>
+      <button class="projection-toggle" type="button" aria-describedby="projection-description" hidden>Pause film stills</button>
     </section>
     <section class="home-intro" aria-labelledby="home-intro-title">
       <h2 id="home-intro-title">A night to get to<br>know each other.</h2>
