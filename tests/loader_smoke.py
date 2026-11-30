@@ -30,13 +30,14 @@ ROUTES = {
     "missions/": "missions/index.html",
     "tickets/?screening=indian-cinema": "tickets/index.html",
     "portal/": "portal/index.html",
+    "plan/": "plan/index.html",
 }
 
 
 def fixture_loader(sha):
     loader = (ROOT / "loader.php").read_bytes()
     if sha == SECOND:
-        loader = loader.replace(b"'portal/index.html'];", b"'portal/index.html', 'extra/index.html'];", 1)
+        loader = loader.replace(b"'plan/index.html'];", b"'plan/index.html', 'extra/index.html'];", 1)
     return loader
 
 
@@ -108,7 +109,7 @@ def confirm_site(browser, sha):
     assets = (
         "home-wide.webp", "home-phone-splash.webp", "home-tablet-splash.webp", "site.css", "navigation.js", "tickets.js",
         "film-stills.js", "film-lebanon.webp", "stories.js",
-        "perth-food-cart.webp", "sharing-at-food-cart.webp", "bookings.css", "booking-client.js", "portal.js",
+        "perth-food-cart.webp", "perth-park-food-trucks.webp", "bookings.css", "booking-client.js", "portal.js", "plan.css",
     )
     for asset in assets:
         expected = (ROOT / "dist/assets" / asset).read_bytes()
@@ -226,7 +227,7 @@ def exercise(browser, workspace, document_root, live):
     assert auth["pin"] != PIN
     assert (storage / "auth.json").stat().st_mode & 0o777 == 0o600
     assert list(document_root.rglob("auth.json")) == []
-    print(f"Installed and served all five pages under /movies/ at {sha}")
+    print(f"Installed and served all {len(ROUTES)} pages under /movies/ at {sha}")
 
 
 def main():

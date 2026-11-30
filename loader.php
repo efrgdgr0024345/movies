@@ -6,7 +6,7 @@ const MOVIES_BRANCH = 'main';
 const MOVIES_CHECK = 'cpanel-website';
 const MOVIES_PUBLIC_URL = 'https://easyai.com.au/movies/';
 const MOVIES_REQUIRED_PAGES = ['index.html', 'events/index.html', 'missions/index.html', 'tickets/index.html'];
-const MOVIES_PAGES = [...MOVIES_REQUIRED_PAGES, 'portal/index.html'];
+const MOVIES_PAGES = [...MOVIES_REQUIRED_PAGES, 'portal/index.html', 'plan/index.html'];
 const MOVIES_MAX_RELEASE = 16 * 1024 * 1024;
 
 final class MoviesInstallerError extends RuntimeException

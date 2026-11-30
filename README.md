@@ -1,6 +1,6 @@
 # Outdoor Cultural Movies
 
-The Perth outdoor cinema website includes Home, Events, Missions, Buy Tickets and the Be Included guest portal. The ticket picker includes an interactive demo with example films, venues and prices.
+The Perth outdoor cinema website includes Home, Events, Missions, Buy Tickets, the Be Included guest portal and a WA planning guide linked from Missions. The ticket picker includes an interactive demo with example films, venues and prices.
 
 ## First cPanel install
 
@@ -18,7 +18,9 @@ For sites serving a loader older than v1.3.0, replace `movies/loader.php` once t
 
 With v1.3.0 or newer, **Install this checked commit** compares the running installer file to the checksum in the reviewed GitHub commit. If the installer changes, it saves the previous copy in private storage as `loader-previous.php`, replaces the installer and reloads the review page. Click **Install this checked commit** again to finish the website update. Both steps use the same GitHub commit. The website and private staging directories need to be on the same filesystem for the installer to replace itself atomically.
 
-Edit the website in `dist/`. To change the shared menu, edit `templates/site-header.html` and run `python3 tools/render_header.py`. To change the booking backend, edit `src/` and run `python3 tools/build_loader.py` to rebuild the standalone installer. Run `python3 tools/release_manifest.py` before committing site changes. After the `cpanel-website` GitHub check passes on `main`, sign in to the installer, check GitHub and review the new commit. Each update installs the five static pages and their verified, commit-specific assets. A folder containing unrelated pages is preserved.
+GitHub is the source for the entire cPanel `loader.php`. Edit the installer at the root of this repository. Edit the booking modules in `src/`, then run `python3 tools/build_loader.py` to regenerate that section of `loader.php`. After any loader or website edit, run `python3 tools/release_manifest.py` and commit the generated manifest with the changes. The installer downloads the complete checked `loader.php` from that commit and verifies it against the manifest before replacing its local copy.
+
+Edit the website in `dist/`. To change the shared menu, edit `templates/site-header.html` and run `python3 tools/render_header.py`. After the `cpanel-website` GitHub check passes on `main`, sign in to the installer, check GitHub and review the new commit. Each update installs the six static pages and their verified, commit-specific assets. A folder containing unrelated pages is preserved.
 
 ## Community stories
 

@@ -8,7 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 DIST = ROOT / "dist"
 MANIFEST = ROOT / "release-manifest.json"
-PAGES = ("index.html", "events/index.html", "missions/index.html", "tickets/index.html", "portal/index.html")
+PAGES = ("index.html", "events/index.html", "missions/index.html", "tickets/index.html", "portal/index.html", "plan/index.html")
 ASSET_NAME = re.compile(r"[a-z0-9][a-z0-9.-]*\.(?:css|js|png|webp|woff2|txt)")
 
 
