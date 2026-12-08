@@ -231,12 +231,7 @@ h3 {
 }
 
 .home-hero {
-  --viewport-height: 100vh;
-  --hero-height: clamp(36vw, var(--viewport-height), 73vw);
-  --art-width: 1671;
-  --art-height: 941;
   position: relative;
-  height: var(--hero-height);
   overflow: hidden;
   background: #111632;
 }
@@ -253,11 +248,16 @@ h3 {
 
 .home-actions .button { text-decoration: none; }
 
-@supports (height: 100svh) {
-  .home-hero { --viewport-height: 100svh; }
+.home-artwork {
+  --art-width: 1671;
+  --art-height: 941;
+  --art-top-trim: 41.5%;
+  position: relative;
+  aspect-ratio: var(--art-width) / var(--art-height);
+  /* Trim the old title embedded in the artwork while keeping the projection aligned. */
+  margin-top: calc(-1 * var(--art-top-trim) * var(--art-height) / var(--art-width));
 }
 
-.home-artwork,
 .home-art,
 .home-art img {
   position: absolute;
@@ -276,15 +276,6 @@ h3 {
 .projection-toggle { display: none; }
 
 @supports (aspect-ratio: 1) {
-  /* Give the image and projection the same frame before the viewport crops it. */
-  .home-artwork {
-    inset: 0 auto auto 50%;
-    width: max(100%, calc(var(--hero-height) * var(--art-width) / var(--art-height)));
-    height: auto;
-    aspect-ratio: var(--art-width) / var(--art-height);
-    transform: translateX(-50%);
-  }
-
   .projection {
     position: absolute;
     display: block;
@@ -849,14 +840,10 @@ h3 {
 }
 
 @media (max-width: 1024px) and (max-aspect-ratio: 4/5) {
-  .home-hero {
-    --hero-height: var(--viewport-height);
+  .home-artwork {
     --art-width: 1054;
     --art-height: 1493;
-  }
-
-  @supports (height: 100dvh) {
-    .home-hero { --viewport-height: 100dvh; }
+    --art-top-trim: 45%;
   }
 
   .home-artwork .projection {
@@ -869,9 +856,10 @@ h3 {
 }
 
 @media (max-width: 1024px) and (max-aspect-ratio: 8/13) {
-  .home-hero {
+  .home-artwork {
     --art-width: 899;
     --art-height: 1750;
+    --art-top-trim: 39%;
   }
 
   .home-artwork .projection {
