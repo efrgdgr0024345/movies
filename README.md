@@ -20,7 +20,7 @@ With v1.3.0 or newer, **Install this checked commit** compares the running insta
 
 GitHub is the source for the entire cPanel `loader.php`. Edit the installer at the root of this repository. Edit the booking modules in `src/`, then run `python3 tools/build_loader.py` to regenerate that section of `loader.php`. After any loader or website edit, run `python3 tools/release_manifest.py` and commit the generated manifest with the changes. The installer downloads the complete checked `loader.php` from that commit and verifies it against the manifest before replacing its local copy.
 
-Edit the website in `dist/`. To change the shared menu, edit `templates/site-header.html` and run `python3 tools/render_header.py`. After the `cpanel-website` GitHub check passes on `main`, sign in to the installer, check GitHub and review the new commit. Each update installs the six static pages and their verified, commit-specific assets. A folder containing unrelated pages is preserved.
+Edit the website in `dist/`. To change the shared menus, edit `templates/site-header.html` and `templates/site-footer.html`, then run `python3 tools/render_header.py`. After the `cpanel-website` GitHub check passes on `main`, sign in to the installer, check GitHub and review the new commit. Each update installs the six static pages and their verified, commit-specific assets. A folder containing unrelated pages is preserved.
 
 ## Community stories
 

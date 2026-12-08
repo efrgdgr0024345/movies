@@ -236,7 +236,26 @@ h3 {
   background: #111632;
 }
 
-.home-intro { padding-block: clamp(2rem, 4.5vw, 4rem); }
+.home-brand {
+  position: absolute;
+  inset: clamp(1.25rem, 4vw, 3.75rem) 0 auto;
+}
+
+.home-brand h1 {
+  max-width: 10ch;
+  font-size: clamp(2.55rem, 6.1vw, 6.25rem);
+  letter-spacing: -.045em;
+  line-height: 1;
+}
+
+.home-brand em { display: block; }
+
+.home-intro {
+  padding-block: clamp(1.75rem, 4vw, 3rem);
+  font-size: clamp(1rem, 1.5vw, 1.28rem);
+}
+
+.home-intro p { max-width: 38rem; }
 
 .home-actions {
   display: flex;
@@ -256,6 +275,14 @@ h3 {
   aspect-ratio: var(--art-width) / var(--art-height);
   /* Trim the old title embedded in the artwork while keeping the projection aligned. */
   margin-top: calc(-1 * var(--art-top-trim) * var(--art-height) / var(--art-width));
+}
+
+.home-artwork::after {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse 88% 58% at left var(--art-top-trim), #0d1127 12%, #0d1127e8 32%, transparent 73%);
+  content: "";
+  pointer-events: none;
 }
 
 .home-art,
