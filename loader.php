@@ -1139,7 +1139,7 @@ function moviesSendPass(PDO $db, array $config, callable $service, string $id, b
         return false;
     }
     $date = (new DateTimeImmutable('@' . $row['starts_at']))->setTimezone(new DateTimeZone('Australia/Perth'))->format('D j M, g:ia');
-    $message = "Outdoor Cultural Movies. Code {$row['pass_code']} admits {$row['total']} for {$row['film']}, $date at {$row['venue']}. Passes " . MOVIES_PUBLIC_URL . 'portal/#passes';
+    $message = "Movies by Kindness. Code {$row['pass_code']} admits {$row['total']} for {$row['film']}, $date at {$row['venue']}. Passes " . MOVIES_PUBLIC_URL . 'portal/#passes';
     $sent = false;
     try {
         $result = $service('send-pass', $config, [
@@ -1701,7 +1701,7 @@ function moviesLoader(string $directory, ?callable $request = null, ?callable $s
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Outdoor Cultural Movies installer</title>
+  <title>Movies by Kindness installer</title>
   <style>
     :root { color-scheme: dark; font: 100%/1.5 system-ui, sans-serif; background:#0d1127; color:#fff6df }
     main { max-width:32rem; margin:clamp(1rem, 7vw, 5rem) auto; padding:clamp(1rem, 4vw, 2rem); border:1px solid #4a4353; border-radius:1rem; background:#191d38 }
@@ -1726,7 +1726,7 @@ function moviesLoader(string $directory, ?callable $request = null, ?callable $s
 </head>
 <body>
 <main>
-  <h1>Outdoor Cultural Movies installer</h1>
+  <h1>Movies by Kindness installer</h1>
   <?php if ($error !== ''): ?><p class="error" role="alert"><?= moviesEscape($error) ?></p><?php endif ?>
   <?php if ($notice !== ''): ?><p class="notice" role="status"><?= moviesEscape($notice) ?></p><?php endif ?>
   <?php if ($ready && !$configured): ?>
@@ -1775,7 +1775,7 @@ function moviesLoader(string $directory, ?callable $request = null, ?callable $s
       <?php moviesHostTicketPanel($storage, $csrf) ?>
       <section class="story-review" id="review-stories" aria-labelledby="story-review-title">
         <h2 id="story-review-title">Review community stories</h2>
-        <p>Published stories appear on the Missions page.</p>
+        <p>Published stories appear under Our idea.</p>
         <?php foreach (['pending' => 'Awaiting review', 'published' => 'Published'] as $status => $heading): ?>
           <h3><?= $heading ?></h3>
           <?php $group = array_filter($stories, static fn ($story) => $story['status'] === $status) ?>

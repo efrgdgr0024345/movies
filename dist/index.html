@@ -5,19 +5,19 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="canonical" href="https://easyai.com.au/movies/">
   <meta name="theme-color" content="#0d1127">
-  <meta name="description" content="Films, food, culture and community under the Perth sky.">
-  <title>Outdoor Cultural Movies</title>
+  <meta name="description" content="Free neighbourhood film nights in Perth. Bring a picnic rug, share a dish if you like and watch a film chosen by a neighbour.">
+  <title>Movies by Kindness</title>
   <link rel="icon" type="image/png" href="./assets/reel.png">
   <link rel="stylesheet" href="./assets/site.css">
   <script src="./assets/navigation.js" defer></script>
   <script src="./assets/film-stills.js" defer></script>
 </head>
-<body class="home-page">
+<body>
   <a class="skip-link" href="#main">Skip to content</a>
   <!-- shared-header:start -->
   <header class="site-header">
     <div class="header-inner">
-      <a class="brand header-brand" href="./" aria-label="Outdoor Cultural Movies home">
+      <a class="brand header-brand" href="./" aria-label="Movies by Kindness home">
         <svg class="reel-icon" aria-hidden="true" viewBox="0 0 40 40">
           <circle cx="20" cy="20" r="19" fill="currentColor"/>
           <circle cx="20" cy="20" r="16.75" fill="none" stroke="#121630" stroke-width="1"/>
@@ -26,36 +26,38 @@
             <circle cx="14.5" cy="27.8" r="4.25"/><circle cx="11" cy="17" r="4.25"/><circle cx="20" cy="20" r="2"/>
           </g>
         </svg>
-        <span class="header-name">Outdoor <em>Cultural</em><span>Movies</span></span>
+        <span class="header-name">Movies by <em>Kindness</em></span>
       </a>
-      <a class="quick-ticket ticket-link" href="./tickets/" aria-label="Buy tickets">
-        <svg class="ticket-icon" aria-hidden="true" viewBox="0 0 34 28" fill="none">
-          <path d="M3 6h28v4a4 4 0 0 0 0 8v4H3v-4a4 4 0 0 0 0-8V6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
-          <path d="M22.5 7v2m0 3v2m0 3v2m0 2v1" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/>
-        </svg>
-        <span>Tickets</span>
-      </a>
+      <a class="quick-action ticket-link" href="./events/">Film nights</a>
       <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation" hidden>
         <span class="menu-glyph" aria-hidden="true"></span><span class="visually-hidden">Menu</span>
       </button>
       <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
         <a href="./" class="nav-link" aria-current="page">Home</a>
-        <a href="./events/" class="nav-link">Events</a>
-        <a href="./missions/" class="nav-link">Missions</a>
-        <a href="./portal/" class="nav-link nav-included">Be included</a>
-        <a href="./tickets/" class="nav-link ticket-link">
+        <a href="./events/" class="nav-link">Film nights</a>
+        <a href="./missions/" class="nav-link">Our idea</a>
+        <a href="./portal/" class="nav-link">
           <svg class="ticket-icon" aria-hidden="true" viewBox="0 0 34 28" fill="none">
             <path d="M3 6h28v4a4 4 0 0 0 0 8v4H3v-4a4 4 0 0 0 0-8V6Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
             <path d="M22.5 7v2m0 3v2m0 3v2m0 2v1" stroke="currentColor" stroke-width="1.55" stroke-linecap="round"/>
           </svg>
-          <span>Buy Tickets</span>
+          <span>Guest passes</span>
         </a>
+        <a href="./plan/" class="nav-link ticket-link">Host a night</a>
       </nav>
     </div>
   </header>
   <!-- shared-header:end -->
   <main id="main" tabindex="-1">
-    <section class="home-hero" aria-labelledby="home-title">
+    <div class="shell hero-copy home-intro">
+      <h1>Movies by <em>Kindness</em></h1>
+      <p>At our free film nights in Perth, someone lends a projector, someone brings a dish they grew up with and someone shares a film they love. There’s room on the rug for you, too.</p>
+      <div class="home-actions">
+        <a class="button" href="./events/">Find a film night</a>
+        <a class="text-link" href="./plan/">Host one with neighbours <span class="link-arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+    <section class="home-hero" aria-label="Outdoor cinema artwork">
       <div class="home-artwork">
         <picture class="home-art">
           <source media="(max-width: 1024px) and (max-aspect-ratio: 8/13)"
@@ -68,12 +70,9 @@
         <div class="projection" aria-hidden="true"></div>
       </div>
       <div class="visually-hidden">
-        <h1 id="home-title">Outdoor Cultural Movies</h1>
-        <p>Films • Food • Culture • Community. Under the Perth Sky.</p>
         <p id="projection-description">The cinema screen shows an opening First Nations scene and original stills inspired by stories from Lebanon, India, Vietnam, Italy, Samoa and Ethiopia.</p>
       </div>
       <button class="projection-toggle" type="button" aria-describedby="projection-description" hidden>Pause film stills</button>
-      <a class="home-included" href="./portal/">Be included <span aria-hidden="true">→</span></a>
     </section>
   </main>
 

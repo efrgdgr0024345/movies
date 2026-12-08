@@ -128,7 +128,7 @@ function moviesSendPass(PDO $db, array $config, callable $service, string $id, b
         return false;
     }
     $date = (new DateTimeImmutable('@' . $row['starts_at']))->setTimezone(new DateTimeZone('Australia/Perth'))->format('D j M, g:ia');
-    $message = "Outdoor Cultural Movies. Code {$row['pass_code']} admits {$row['total']} for {$row['film']}, $date at {$row['venue']}. Passes " . MOVIES_PUBLIC_URL . 'portal/#passes';
+    $message = "Movies by Kindness. Code {$row['pass_code']} admits {$row['total']} for {$row['film']}, $date at {$row['venue']}. Passes " . MOVIES_PUBLIC_URL . 'portal/#passes';
     $sent = false;
     try {
         $result = $service('send-pass', $config, [

@@ -1,4 +1,4 @@
-# Outdoor Cultural Movies
+# Movies by Kindness
 
 Before publishing site changes, run the checks in README.md and confirm the `cpanel-website` GitHub check passed for the release commit.
 

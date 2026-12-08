@@ -1,6 +1,6 @@
-# Outdoor Cultural Movies
+# Movies by Kindness
 
-The Perth outdoor cinema website includes Home, Events, Missions, Buy Tickets, the Be Included guest portal and a WA planning guide linked from Missions. The ticket picker includes an interactive demo with example films, venues and prices.
+Movies by Kindness brings Perth neighbours together for free film nights and shared picnics. The website includes film night ideas, community stories and a WA hosting guide. The existing bookings and guest pass pages support separately ticketed screenings. The booking demo uses example films, venues and prices.
 
 ## First cPanel install
 
@@ -26,7 +26,7 @@ Edit the website in `dist/`. To change the shared menu, edit `templates/site-hea
 
 For an existing installation, replace the uploaded `movies/loader.php` with the [latest checked loader](https://github.com/efrgdgr0024345/movies/releases/latest/download/loader.php) to enable story sharing. Sign in with the existing PIN and install the checked website commit.
 
-Guests use **Share your story** on Missions. Their story and optional display name are stored privately on the hosting server. Hosts publish, return, or discard submissions under **Review community stories** in the installer. Published stories appear on Missions.
+Guests use **Share your story** under Our idea. Their story and optional display name are stored privately on the hosting server. Hosts publish, return, or discard submissions under **Review community stories** in the installer. Published stories appear under Our idea.
 
 The later LLM moderation follow-up is [GitHub issue #1](https://github.com/efrgdgr0024345/movies/issues/1). The repository instructions carry the reminder forward whenever we work on stories again.
 

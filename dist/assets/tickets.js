@@ -402,7 +402,9 @@ function openMode(useDemo) {
     filters.set("film", sample.name);
     month = compatible()[0].date.slice(0, 7);
   }
-  element("picker-mode").textContent = demoMode ? "Demo screenings · explore any film, date or venue." : "Choose any film, date or venue to find a screening.";
+  element("picker-mode").textContent = demoMode
+    ? "Sample films, dates and places for trying the booking tools."
+    : "Choose a film, date or venue to find a bookable screening.";
   const switcher = element("mode-switch");
   switcher.hidden = live.length === 0;
   switcher.textContent = demoMode ? "See bookable screenings" : "Try the demo";

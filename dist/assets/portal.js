@@ -50,7 +50,7 @@ function setMode(next) {
   mode = next;
   signupFields.hidden = mode !== "join";
   signupFields.disabled = mode !== "join";
-  modeButton.textContent = mode === "join" ? "Already included? Sign in" : "Join with your phone";
+  modeButton.textContent = mode === "join" ? "Already have an account? Sign in" : "Create an account";
   sendButton.disabled = !state.verificationReady && !completeProfile;
 }
 
@@ -112,7 +112,7 @@ function showPortal(next) {
       if (query.has(key)) selection.set(key, query.get(key));
     }
     link.href = "../tickets/" + (selection.size ? "?" + selection : "");
-    link.textContent = "Return to tickets";
+    link.textContent = "Return to your booking";
   }
 }
 
