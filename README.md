@@ -1,6 +1,6 @@
 # Movies by Kindness
 
-Movies by Kindness brings Perth neighbours together for free film nights and shared picnics. The website includes film night ideas, community stories and a WA hosting guide. The existing bookings and guest pass pages support separately ticketed screenings. The booking demo uses example films, venues and prices.
+Movies by Kindness is a Perth film-and-food sharing project. Friends bring a picnic and a film to a public place, and people passing by can stop and join for free. The website includes picnic ideas, community stories and a short guide to planning a film picnic. The existing bookings and guest pass pages support separately ticketed screenings. The booking demo uses example films, venues and prices.
 
 ## First cPanel install
 

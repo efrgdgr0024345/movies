@@ -7,8 +7,6 @@
 .plan-content li p { margin-top: .25rem; }
 .plan-content a { color: var(--pale-gold); text-underline-offset: .18em; }
 .plan-content a:hover { color: var(--text); }
-.plan-content aside { margin-top: 1.1rem; }
-.plan-content h3 { margin-bottom: .45rem; }
 .plan-nav {
   display: flex;
   flex-wrap: wrap;
@@ -25,14 +23,6 @@
   text-decoration: none;
   font-weight: 750;
 }
-.plan-grid {
-  display: grid;
-  gap: .75rem;
-  grid-template-columns: minmax(0, 1fr);
-}
-.hire-options { margin-block: 1rem; }
-.hire-options .booking-card { display: flex; flex-direction: column; }
-.hire-options .booking-card > a { margin-top: auto; padding-top: .75rem; }
 .permit-list {
   display: grid;
   gap: .7rem;
@@ -48,7 +38,4 @@
   color: var(--cream);
 }
 .permit-list dd { margin: .15rem 0 0; }
-.plan-content ul, .plan-content ol { padding-inline-start: 1.35rem; }
-@media (min-width: 960px) {
-  .plan-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-}
+.plan-content ul { padding-inline-start: 1.35rem; }
