@@ -30,6 +30,9 @@
   gap: .75rem;
   grid-template-columns: minmax(0, 1fr);
 }
+.hire-options { margin-block: 1rem; }
+.hire-options .booking-card { display: flex; flex-direction: column; }
+.hire-options .booking-card > a { margin-top: auto; padding-top: .75rem; }
 .permit-list {
   display: grid;
   gap: .7rem;

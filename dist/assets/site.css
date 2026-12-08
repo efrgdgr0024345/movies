@@ -119,8 +119,11 @@ h3 {
 .skip-link:focus { transform: none; }
 
 .site-header {
-  position: relative;
+  position: sticky;
+  top: 0;
   z-index: 5;
+  background: #141830;
+  box-shadow: 0 1px 0 var(--line);
 }
 
 .header-inner {
@@ -129,7 +132,9 @@ h3 {
   justify-content: space-between;
   gap: clamp(.8rem, 2vw, 2rem);
   min-height: var(--header-height);
-  padding-inline: max(1.05vw, 13px);
+  max-width: calc(76rem + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
 }
 
 .brand {
@@ -164,7 +169,6 @@ h3 {
   align-items: center;
   gap: clamp(.15rem, 1.31vw, 1.55rem);
   margin-inline-start: auto;
-  transform: translateY(.39vw);
   font-size: clamp(1rem, 1.73vw, 2.15rem);
 }
 
@@ -772,26 +776,7 @@ h3 {
 @media (max-width: 1024px) {
   :root { --header-height: 4.35rem; }
 
-  .site-header {
-    position: sticky;
-    top: 0;
-  }
-
-  body::before {
-    position: fixed;
-    z-index: 4;
-    inset: 0 0 auto;
-    height: var(--header-height);
-    background: #141830;
-    box-shadow: 0 1px 0 var(--line);
-    content: "";
-    pointer-events: none;
-  }
-
-  .header-inner {
-    gap: .5rem;
-    padding-inline: max(var(--gutter), env(safe-area-inset-left)) max(var(--gutter), env(safe-area-inset-right));
-  }
+  .header-inner { gap: .5rem; }
 
   .header-brand {
     gap: .4rem;
@@ -841,7 +826,6 @@ h3 {
     gap: .27rem;
     overflow: auto;
     padding: .7rem;
-    transform: none;
     border: 1px solid var(--line);
     border-radius: .95rem;
     background: #171b36;
@@ -859,7 +843,6 @@ h3 {
     width: 100%;
     flex-wrap: wrap;
     margin: 0;
-    transform: none;
   }
 
   .screening-grid,
