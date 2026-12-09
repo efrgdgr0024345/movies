@@ -18,14 +18,7 @@
   <header class="site-header">
     <div class="header-inner">
       <a class="brand header-brand" href="./" aria-current="page" aria-label="Movies by Kindness home">
-        <svg class="reel-icon" aria-hidden="true" viewBox="0 0 40 40">
-          <circle cx="20" cy="20" r="19" fill="currentColor"/>
-          <circle cx="20" cy="20" r="16.75" fill="none" stroke="#121630" stroke-width="1"/>
-          <g fill="#121630">
-            <circle cx="20" cy="10.5" r="4.25"/><circle cx="29" cy="17" r="4.25"/><circle cx="25.5" cy="27.8" r="4.25"/>
-            <circle cx="14.5" cy="27.8" r="4.25"/><circle cx="11" cy="17" r="4.25"/><circle cx="20" cy="20" r="2"/>
-          </g>
-        </svg>
+        <img class="brand-mark" src="./assets/movies-by-kindness-logo-small.webp" width="360" height="120" alt="">
         <span class="header-name">Movies by <em>Kindness</em></span>
       </a>
       <a class="quick-action nav-link nav-primary" href="./events/">Film nights</a>
@@ -43,24 +36,32 @@
   <!-- shared-header:end -->
   <main id="main" tabindex="-1">
     <section class="home-hero" aria-labelledby="home-title">
-      <div class="home-artwork">
-        <picture class="home-art">
-          <source media="(max-width: 1024px) and (max-aspect-ratio: 8/13)"
-            srcset="./assets/home-phone-splash-small.webp 640w, ./assets/home-phone-splash.webp 899w" sizes="120vw">
-          <source media="(max-width: 1024px) and (max-aspect-ratio: 4/5)" srcset="./assets/home-tablet-splash.webp">
-          <img src="./assets/home-wide.webp" srcset="./assets/home-wide-small.webp 1160w, ./assets/home-wide.webp 1671w"
-            sizes="100vw" width="1671" height="941"
-            alt="Neighbours sit together watching a film outdoors on the Perth foreshore at dusk." fetchpriority="high">
-        </picture>
-        <div class="projection" aria-hidden="true"></div>
-      </div>
       <div class="shell home-brand">
-        <h1 id="home-title">Movies by <em>Kindness</em></h1>
+        <h1 id="home-title">
+          <span class="visually-hidden">Movies by Kindness</span>
+          <img src="./assets/movies-by-kindness-logo.webp"
+            srcset="./assets/movies-by-kindness-logo-small.webp 360w, ./assets/movies-by-kindness-logo.webp 1080w"
+            sizes="(max-width: 540px) 90vw, (max-width: 1024px) and (max-aspect-ratio: 4/5) 512px, (max-width: 1320px) 40vw, 528px"
+            width="1080" height="360" alt="">
+        </h1>
       </div>
-      <div class="visually-hidden">
-        <p id="projection-description">The cinema screen shows an opening First Nations scene and original stills inspired by stories from Lebanon, India, Vietnam, Italy, Samoa and Ethiopia.</p>
+      <div class="home-scene">
+        <div class="home-artwork">
+          <picture class="home-art">
+            <source media="(max-width: 1024px) and (max-aspect-ratio: 8/13)"
+              srcset="./assets/home-phone-splash-small.webp 640w, ./assets/home-phone-splash.webp 899w" sizes="120vw">
+            <source media="(max-width: 1024px) and (max-aspect-ratio: 4/5)" srcset="./assets/home-tablet-splash.webp">
+            <img src="./assets/home-wide.webp" srcset="./assets/home-wide-small.webp 1160w, ./assets/home-wide.webp 1671w"
+              sizes="100vw" width="1671" height="941"
+              alt="Neighbours sit together watching a film outdoors on the Perth foreshore at dusk." fetchpriority="high">
+          </picture>
+          <div class="projection" aria-hidden="true"></div>
+        </div>
+        <div class="visually-hidden">
+          <p id="projection-description">The cinema screen shows an opening First Nations scene and original stills inspired by stories from Lebanon, India, Vietnam, Italy, Samoa and Ethiopia.</p>
+        </div>
+        <button class="projection-toggle" type="button" aria-describedby="projection-description" hidden>Pause film stills</button>
       </div>
-      <button class="projection-toggle" type="button" aria-describedby="projection-description" hidden>Pause film stills</button>
     </section>
     <div class="shell home-intro">
       <p>Pick a public spot in Perth, bring a rug and something to eat, and share a film on a laptop or a small screen. A friend can bring a friend. If you’re walking past, come say hello or pull up a patch of grass. It’s free, and bringing food is optional.</p>
@@ -75,14 +76,7 @@
     <div class="shell footer-inner">
       <div>
         <a class="brand" href="./" aria-label="Movies by Kindness home">
-          <svg class="reel-icon" aria-hidden="true" viewBox="0 0 40 40">
-  <circle cx="20" cy="20" r="19" fill="currentColor"/>
-  <circle cx="20" cy="20" r="16.75" fill="none" stroke="#121630" stroke-width="1"/>
-  <g fill="#121630">
-    <circle cx="20" cy="10.5" r="4.25"/><circle cx="29" cy="17" r="4.25"/><circle cx="25.5" cy="27.8" r="4.25"/>
-    <circle cx="14.5" cy="27.8" r="4.25"/><circle cx="11" cy="17" r="4.25"/><circle cx="20" cy="20" r="2"/>
-  </g>
-</svg><span>Movies by <em>Kindness</em></span>
+          <img class="brand-mark" src="./assets/movies-by-kindness-logo-small.webp" width="360" height="120" alt=""><span>Movies by <em>Kindness</em></span>
         </a>
         <p>Sharing films and food in Perth</p>
       </div>
