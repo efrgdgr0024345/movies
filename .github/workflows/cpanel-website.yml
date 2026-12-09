@@ -21,7 +21,6 @@ jobs:
       - name: Check the website scripts
         run: |
           node --check dist/assets/navigation.js
-          node --check dist/assets/film-stills.js
           node --check dist/assets/stories.js
           node --check dist/assets/booking-client.js
           node --check dist/assets/portal.js

@@ -108,7 +108,7 @@ def confirm_site(browser, sha):
         assert browser.request(route) == expected, route
     assets = (
         "home-wide.webp", "home-phone-splash.webp", "home-tablet-splash.webp", "site.css", "navigation.js", "tickets.js",
-        "film-stills.js", "film-lebanon.webp", "stories.js",
+        "movies-by-kindness-logo.webp", "film-lebanon.webp", "stories.js",
         "perth-food-cart.webp", "perth-park-food-trucks.webp", "bookings.css", "booking-client.js", "portal.js", "plan.css",
     )
     for asset in assets:

@@ -36,7 +36,7 @@
   --body-font: "DM Sans", Arial, sans-serif;
   --display-font: Fraunces, Georgia, serif;
   --gutter: clamp(1rem, 4vw, 4.5rem);
-  --header-height: 4.5rem;
+  --header-height: 5.75rem;
   background: var(--night);
   color: var(--text);
   font-family: var(--body-font);
@@ -151,6 +151,7 @@ h3 {
 
 .header-brand {
   flex: none;
+  width: min(100%, 15rem);
   min-height: 44px;
 }
 
@@ -247,7 +248,7 @@ h3 {
   --art-top-trim: 41.5%;
   position: relative;
   aspect-ratio: var(--art-width) / var(--art-height);
-  /* Trim the old title embedded in the artwork while keeping the projection aligned. */
+  /* Trim the old title embedded in the artwork without changing the image file. */
   margin-top: calc(-1 * var(--art-top-trim) * var(--art-height) / var(--art-width));
 }
 
@@ -263,60 +264,6 @@ h3 {
 .home-art img {
   object-fit: cover;
   object-position: center top;
-}
-
-.projection,
-.projection-toggle { display: none; }
-
-@supports (aspect-ratio: 1) {
-  .projection {
-    position: absolute;
-    display: block;
-    pointer-events: none;
-  }
-
-  .home-artwork .projection {
-    left: 64.19%;
-    top: 40.51%;
-    width: 26.29%;
-    height: 23.80%;
-    clip-path: polygon(0 20%, 99.25% 0, 100% 99%, 0 100%);
-  }
-
-  .projection-frame {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 54%;
-    opacity: 0;
-    transition: opacity .65s ease;
-  }
-
-  .projection-frame.is-visible { opacity: 1; }
-
-  .projection-toggle {
-    display: inline-flex;
-    min-width: 44px;
-    min-height: 44px;
-    align-items: center;
-    gap: .5em;
-    padding: .42em .86em;
-    border: 1px solid rgba(255, 240, 210, .55);
-    border-radius: 99rem;
-    background: rgba(13, 17, 39, .91);
-    color: var(--cream);
-    font-size: .85rem;
-    font-weight: 700;
-  }
-
-  .home-hero .projection-toggle {
-    position: absolute;
-    inset: auto max(1rem, 2vw) max(1rem, 2vw) auto;
-  }
-
-  .projection-toggle:hover { background: #262342; }
 }
 
 .interior-hero {
@@ -736,13 +683,14 @@ h3 {
 .footer-inner nav a:hover { color: var(--gold); }
 
 @media (max-width: 840px) {
+  :root { --header-height: 5.25rem; }
+
   .header-inner { gap: .5rem; }
 
   .header-brand {
-    width: min(10rem, calc(100vw - 13.25rem));
+    width: min(13rem, calc(100% - 3.25rem));
   }
 
-  .header-inner[data-menu-ready] .quick-action,
   .header-inner[data-menu-ready] .menu-toggle { display: inline-flex; }
 
   .quick-action {
@@ -790,8 +738,7 @@ h3 {
     font-size: 1rem;
   }
 
-  .header-inner[data-menu-ready] .site-nav:not(.is-open),
-  .header-inner[data-menu-ready] .site-nav .nav-primary { display: none; }
+  .header-inner[data-menu-ready] .site-nav:not(.is-open) { display: none; }
 
   .site-nav .nav-link { min-height: 48px; justify-content: flex-start; padding-inline: 1rem; }
 
@@ -802,6 +749,11 @@ h3 {
     flex-wrap: wrap;
     margin: 0;
   }
+}
+
+@media (min-width: 481px) and (max-width: 840px) {
+  .header-inner[data-menu-ready] .quick-action { display: inline-flex; }
+  .header-inner[data-menu-ready] .site-nav .nav-primary { display: none; }
 }
 
 @media (max-width: 1024px) {
@@ -815,14 +767,6 @@ h3 {
     --art-height: 1493;
     --art-top-trim: 45%;
   }
-
-  .home-artwork .projection {
-    left: 61%;
-    top: 58.26%;
-    width: 31.63%;
-    height: 13.16%;
-    clip-path: polygon(.55% 20%, 98.7% 0, 100% 95%, 0 100%);
-  }
 }
 
 @media (max-width: 1024px) and (max-aspect-ratio: 8/13) {
@@ -830,14 +774,6 @@ h3 {
     --art-width: 899;
     --art-height: 1750;
     --art-top-trim: 39%;
-  }
-
-  .home-artwork .projection {
-    left: 53.84%;
-    top: 52.28%;
-    width: 37.72%;
-    height: 11.49%;
-    clip-path: polygon(.15% 19.9%, 98.2% 0, 100% 96.4%, 0 100%);
   }
 }
 
